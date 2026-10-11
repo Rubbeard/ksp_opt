@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block title %}Карточка записи #{{ appointment.id }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="margin-bottom: 1rem;">
+        <a href="/appointments" class="btn btn-outline">← Назад к списку записей</a>
+    </div>
+
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+            <div>
+                <h1 class="card-title" style="margin-bottom: 0.25rem;">Запись на приём #{{ appointment.id }}</h1>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    Создана: {{ appointment.created_at.strftime('%d.%m.%Y в %H:%M') }}
+                </p>
+            </div>
+            <div>
+                <span class="badge badge-{{ appointment.status }}" style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">
+                    {% if appointment.status == 'active' %}Активна
+                    {% elif appointment.status == 'cancelled' %}Отменена
+                    {% else %}Завершена{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div>
+                <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--primary);">Данные пациента</h3>
+                <p><strong>Пациент:</strong> {{ appointment.client_name }}</p>
+                <p><strong>Телефон:</strong> {{ appointment.client_phone }}</p>
+            </div>
+
+            <div>
+                <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--primary);">Специалист</h3>
+                {% if specialist %}
+                <p><strong>Врач:</strong> {{ specialist.full_name }}</p>
+                <p><strong>Специализация:</strong> {{ specialist.specialization }}</p>
+                {% else %}
+                <p>Информация о специалисте отсутствует</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--primary);">Услуга</h3>
+                {% if service %}
+                <p><strong>Наименование:</strong> {{ service.name }}</p>
+                <p><strong>Длительность:</strong> {{ service.duration_minutes }} мин.</p>
+                <p><strong>Стоимость:</strong> {{ "{:,.0f}".format(service.price) }} ₽</p>
+                {% else %}
+                <p>Информация об услуге отсутствует</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--primary);">Время приёма и слот</h3>
+                {% if slot %}
+                <p><strong>Дата и время:</strong> {{ slot.start_time.strftime('%d.%m.%Y') }}</p>
+                <p><strong>Интервал:</strong> {{ slot.start_time.strftime('%H:%M') }} — {{ slot.end_time.strftime('%H:%M') }}</p>
+                <p><strong>Статус слота:</strong> {{ "Свободен" if slot.is_available else "Занят" }}</p>
+                {% else %}
+                <p>Информация о слоте отсутствует</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if appointment.status == 'cancelled' and appointment.cancelled_at %}
+        <div style="background: #fee2e2; color: #dc2626; padding: 0.75rem; border-radius: var(--radius); font-size: 0.85rem; margin-bottom: 1.5rem;">
+            Запись отменена {{ appointment.cancelled_at.strftime('%d.%m.%Y в %H:%M') }}. Слот возвращён в доступные для повторного бронирования.
+        </div>
+        {% endif %}
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+            {% if appointment.status == 'active' %}
+            <form method="POST" action="/appointments/{{ appointment.id }}/cancel" onsubmit="return confirm('Вы уверены, что хотите отменить запись? Слот вернется в свободные.');">
+                <button type="submit" class="btn btn-danger">Отменить запись</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

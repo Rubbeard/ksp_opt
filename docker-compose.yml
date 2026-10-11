@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    container_name: konstantin_simonov_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-konstantin_simonov}
+      POSTGRES_USER: ${DB_USER:-konstantin_simonov}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret123}
+    ports:
+      - "${PORT_DB:-21003}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    command: >
+      postgres
+      -c shared_preload_libraries=pg_stat_statements
+      -c pg_stat_statements.track=all
+      -c max_connections=100
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-konstantin_simonov} -d ${DB_NAME:-konstantin_simonov}"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: konstantin_simonov_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_PORT: 8000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-konstantin_simonov}
+      DB_PASSWORD: ${DB_PASSWORD:-secret123}
+      DB_NAME: ${DB_NAME:-konstantin_simonov}
+      DB_SCHEMA: ${DB_SCHEMA:-konstantin_simonov}
+      DATABASE_URL: postgresql://${DB_USER:-konstantin_simonov}:${DB_PASSWORD:-secret123}@db:5432/${DB_NAME:-konstantin_simonov}
+      SECRET_KEY: ${SECRET_KEY:-simonov_appointment_secret_key_2026}
+      AUTH_USER: ${AUTH_USER:-konstantin_simonov}
+      AUTH_PASS: ${AUTH_PASS:-secret123}
+    ports:
+      - "${APP_PORT:-20003}:8000"
+    volumes:
+      - .:/app
+
+volumes:
+  pg_data:

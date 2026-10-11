@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Авторизация{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 4rem auto;">
+    <div class="card">
+        <h2 class="card-title" style="text-align: center;">Вход в систему</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem;">
+            Курсовая работа: «Оптимизация клиент-серверных приложений»
+        </p>
+
+        {% if error %}
+        <div style="background: #fee2e2; color: #dc2626; padding: 0.75rem; border-radius: var(--radius); font-size: 0.85rem; margin-bottom: 1rem;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/login">
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label class="form-label" for="username">Имя пользователя</label>
+                <input class="form-control" type="text" id="username" name="username" value="konstantin_simonov" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label class="form-label" for="password">Пароль</label>
+                <input class="form-control" type="password" id="password" name="password" value="secret123" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+        </form>
+
+        <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); text-align: center; border-top: 1px solid var(--border); padding-top: 1rem;">
+            Учётная запись для замеров: <code>konstantin_simonov / secret123</code><br>
+            Демо-доступ: <code>demo / demo</code>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Сервис записи на приём{% endblock %} — Вариант 3</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/appointments" class="brand">
+            Медицинский центр <span>Вар. 3: Симонов К. В.</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/appointments">Записи</a>
+            <a href="/book">Забронировать</a>
+            <a href="/summary">Сводка</a>
+            {% if user %}
+            <div class="user-badge">
+                <span>{{ user }}</span>
+                <a href="/logout" style="padding: 0.2rem 0.5rem; font-size: 0.8rem; color: #dc2626;">Выйти</a>
+            </div>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

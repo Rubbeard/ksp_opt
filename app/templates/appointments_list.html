@@ -1,0 +1,113 @@
+{% extends "layout.html" %}
+
+{% block title %}Список записей{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <div>
+            <h1 class="card-title" style="margin-bottom: 0.25rem;">Журнал записей на приём</h1>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Всего найдено записей: <strong>{{ "{:,}".format(total) }}</strong></p>
+        </div>
+        <a href="/book" class="btn btn-primary">+ Новая запись</a>
+    </div>
+
+    <!-- Фильтры -->
+    <form method="GET" action="/appointments" class="filters-form">
+        <div class="form-group">
+            <label class="form-label">Статус записи</label>
+            <select name="status" class="form-control">
+                <option value="">Все статусы</option>
+                <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Активная</option>
+                <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>Отменена</option>
+                <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Завершена</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Специалист</label>
+            <select name="specialist_id" class="form-control">
+                <option value="">Все специалисты</option>
+                {% for sp in specialists %}
+                <option value="{{ sp.id }}" {% if specialist_id|string == sp.id|string %}selected{% endif %}>{{ sp.full_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-outline">Применить фильтр</button>
+        {% if status_filter or specialist_id %}
+        <a href="/appointments" class="btn btn-outline" style="color: var(--text-muted);">Сбросить</a>
+        {% endif %}
+    </form>
+
+    <!-- Таблица -->
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Клиент</th>
+                    <th>Телефон</th>
+                    <th>Специалист</th>
+                    <th>Услуга</th>
+                    <th>Время слота</th>
+                    <th>Стоимость</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><strong>#{{ item.id }}</strong></td>
+                    <td>{{ item.client_name }}</td>
+                    <td>{{ item.client_phone }}</td>
+                    <td>
+                        {{ item.specialist_name }}<br>
+                        <small style="color: var(--text-muted);">{{ item.specialist_spec }}</small>
+                    </td>
+                    <td>{{ item.service_name }}</td>
+                    <td>
+                        {% if item.slot_start %}
+                        {{ item.slot_start.strftime('%d.%m.%Y %H:%M') }} - {{ item.slot_end.strftime('%H:%M') }}
+                        {% else %}
+                        —
+                        {% endif %}
+                    </td>
+                    <td>{{ "{:,.0f}".format(item.service_price) }} ₽</td>
+                    <td>
+                        <span class="badge badge-{{ item.status }}">
+                            {% if item.status == 'active' %}активна
+                            {% elif item.status == 'cancelled' %}отменена
+                            {% else %}завершена{% endif %}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/appointments/{{ item.id }}" class="btn btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Карточка</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                        Записей не найдено
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Пагинация -->
+    <div class="pagination">
+        <div>Страница {{ page }} из {{ total_pages }} (по {{ size }} записей)</div>
+        <div style="display: flex; gap: 0.5rem;">
+            {% if page > 1 %}
+            <a href="/appointments?page={{ page - 1 }}&size={{ size }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if specialist_id %}&specialist_id={{ specialist_id }}{% endif %}" class="btn btn-outline">« Назад</a>
+            {% endif %}
+            {% if page < total_pages %}
+            <a href="/appointments?page={{ page + 1 }}&size={{ size }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if specialist_id %}&specialist_id={{ specialist_id }}{% endif %}" class="btn btn-outline">Вперед »</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

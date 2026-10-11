@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block title %}Сводка показателей{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="margin-bottom: 1.5rem;">
+        <h1 class="card-title" style="margin-bottom: 0.25rem;">Сводка показателей эффективности медицинского центра</h1>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Итоговые показатели, рассчитанные по всем записям и слотам расписания в базе данных (Вариант 3).
+        </p>
+    </div>
+
+    <!-- Метрики -->
+    <div class="grid-metrics">
+        <div class="metric-card">
+            <div class="metric-label">Всего записей на приём</div>
+            <div class="metric-val">{{ "{:,}".format(summary.total_appointments) }}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Активных: {{ summary.active_appointments }} | Завершенных: {{ summary.completed_appointments }}
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-label">Доля отменённых записей</div>
+            <div class="metric-val" style="color: var(--danger);">{{ summary.cancellation_rate_percent }}%</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Отменено пациентами: {{ "{:,}".format(summary.cancelled_appointments) }}
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-label">Общая загрузка специалистов</div>
+            <div class="metric-val" style="color: var(--primary);">{{ summary.overall_utilization_percent }}%</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Занято слотов: {{ "{:,}".format(summary.busy_slots) }} из {{ "{:,}".format(summary.total_slots) }}
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-label">Всего слотов в расписании</div>
+            <div class="metric-val">{{ "{:,}".format(summary.total_slots) }}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Свободно для записи: {{ "{:,}".format(summary.total_slots - summary.busy_slots) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Таблица загрузки по специалистам -->
+    <h2 style="font-size: 1.1rem; margin: 1.5rem 0 0.75rem;">Загрузка специалистов (топ выборка)</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Специалист</th>
+                    <th>Специализация</th>
+                    <th>Всего слотов</th>
+                    <th>Записей</th>
+                    <th>Загрузка (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sp in summary.specialist_stats %}
+                <tr>
+                    <td><strong>{{ sp.full_name }}</strong></td>
+                    <td>{{ sp.specialization }}</td>
+                    <td>{{ "{:,}".format(sp.total_slots) }}</td>
+                    <td>{{ "{:,}".format(sp.appointments) }}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="flex: 1; background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; max-width: 150px;">
+                                <div style="background: var(--primary); height: 100%; width: {{ sp.utilization }}%;"></div>
+                            </div>
+                            <span><strong>{{ sp.utilization }}%</strong></span>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

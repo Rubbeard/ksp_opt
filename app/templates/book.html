@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block title %}Оформление записи{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Запись на приём к специалисту</h1>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Выберите медицинскую услугу для просмотра доступных свободных слотов подходящей длительности.
+    </p>
+
+    <!-- Шаг 1: Выбор услуги -->
+    <form method="GET" action="/book" style="margin-bottom: 2rem;">
+        <div style="display: flex; gap: 1rem; align-items: flex-end;">
+            <div class="form-group" style="flex: 1;">
+                <label class="form-label">Медицинская услуга</label>
+                <select name="service_id" class="form-control" onchange="this.form.submit()">
+                    <option value="">-- Выберите услугу --</option>
+                    {% for srv in services %}
+                    <option value="{{ srv.id }}" {% if selected_service and selected_service.id == srv.id %}selected{% endif %}>
+                        {{ srv.name }} ({{ srv.duration_minutes }} мин.) — {{ "{:,.0f}".format(srv.price) }} ₽
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline">Найти слоты</button>
+        </div>
+    </form>
+
+    {% if selected_service %}
+    <div style="background: #f1f5f9; padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem;">
+        <strong>Выбрана услуга:</strong> {{ selected_service.name }}<br>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">
+            Требуемая длительность: {{ selected_service.duration_minutes }} минут | Стоимость: {{ "{:,.0f}".format(selected_service.price) }} ₽
+        </span>
+    </div>
+
+    <h2 style="font-size: 1.1rem; margin-bottom: 1rem;">Свободные слоты для бронирования (без наложений)</h2>
+
+    {% if available_slots %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Врач</th>
+                    <th>Специализация</th>
+                    <th>Дата и время</th>
+                    <th>Длительность</th>
+                    <th>Оформление</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot in available_slots %}
+                <tr>
+                    <td><strong>{{ slot.specialist_name }}</strong></td>
+                    <td>{{ slot.specialization }}</td>
+                    <td>{{ slot.start_time.strftime('%d.%m.%Y %H:%M') }} - {{ slot.end_time.strftime('%H:%M') }}</td>
+                    <td>{{ "{:.0f}".format(slot.duration_min) }} мин.</td>
+                    <td>
+                        <button type="button" class="btn btn-primary" style="padding: 0.3rem 0.7rem; font-size: 0.85rem;"
+                                onclick="openBookingModal('{{ slot.id }}', '{{ slot.specialist_name }}', '{{ slot.start_time.strftime('%d.%m.%Y %H:%M') }}')">
+                            Записаться
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="padding: 2rem; text-align: center; color: var(--text-muted); background: #f8fafc; border-radius: var(--radius);">
+        К сожалению, свободных слотов подходящей длительности для данной услуги не найдено.
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+<!-- Модальное окно записи -->
+<div id="bookingModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000;">
+    <div style="background: white; border-radius: var(--radius); padding: 1.5rem; max-width: 450px; width: 90%;">
+        <h3 style="margin-bottom: 1rem;">Подтверждение записи</h3>
+        <p id="modalSlotInfo" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;"></p>
+
+        <form method="POST" action="/appointments">
+            <input type="hidden" name="service_id" value="{{ selected_service.id if selected_service else '' }}">
+            <input type="hidden" id="modalSlotId" name="slot_id" value="">
+
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label class="form-label">ФИО Пациента</label>
+                <input class="form-control" type="text" name="client_name" placeholder="Иванов Иван Иванович" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label class="form-label">Номер телефона</label>
+                <input class="form-control" type="text" name="client_phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button type="button" class="btn btn-outline" onclick="closeBookingModal()">Отмена</button>
+                <button type="submit" class="btn btn-primary">Забронировать</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openBookingModal(slotId, docName, timeStr) {
+    document.getElementById('modalSlotId').value = slotId;
+    document.getElementById('modalSlotInfo').innerText = 'Специалист: ' + docName + ' (' + timeStr + ')';
+    document.getElementById('bookingModal').style.display = 'flex';
+}
+function closeBookingModal() {
+    document.getElementById('bookingModal').style.display = 'none';
+}
+</script>
+{% endblock %}
