@@ -38,12 +38,12 @@ docker compose exec api python db/seed.py small   # малое наполнен�
 | `PORT_DB` | внешний порт СУБД PostgreSQL | `21003` |
 | `DB_NAME` | имя базы данных | `konstantin_simonov` |
 | `DB_USER` | пользователь базы данных | `konstantin_simonov` |
-| `DB_PASSWORD` | пароль к базе данных | `secret123` |
+| `DB_PASSWORD` | пароль к базе данных | `changeme` |
 | `DB_SCHEMA` | схема варианта | `konstantin_simonov` |
-| `DATABASE_URL` | строка подключения к базе данных | `postgresql://konstantin_simonov:secret123@localhost:21003/konstantin_simonov` |
-| `SECRET_KEY` | секретный ключ для сессионных cookie | `simonov_appointment_secret_key_2026` |
+| `DATABASE_URL` | строка подключения к базе данных | `postgresql://konstantin_simonov:changeme@localhost:21003/konstantin_simonov` |
+| `SECRET_KEY` | секретный ключ для сессионных cookie | `changeme` |
 | `AUTH_USER` | логин учётной записи для замеров | `konstantin_simonov` |
-| `AUTH_PASS` | пароль учётной записи для замеров | `secret123` |
+| `AUTH_PASS` | пароль учётной записи для замеров | `changeme` |
 
 ---
 
@@ -51,7 +51,7 @@ docker compose exec api python db/seed.py small   # малое наполнен�
 
 Интерфейс открывается в браузере по адресу `http://localhost:20003` (или `http://localhost:8000` внутри контейнера).  
 Учётные записи для входа:
-- Основная (для снятия замеров): `konstantin_simonov` / `secret123`
+- Основная (для снятия замеров): `konstantin_simonov` / `changeme` (соответствует значению `AUTH_PASS` в `.env`)
 - Демо-доступ: `demo` / `demo`
 
 На главной странице открывается журнал записей на приём с фильтрацией и пагинацией.  
