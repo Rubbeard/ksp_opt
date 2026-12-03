@@ -1,3 +1,5 @@
+import os
+
 import asyncpg
 from typing import Optional
 from .config import settings
@@ -10,7 +12,8 @@ async def init_db_pool():
     pool = await asyncpg.create_pool(
         dsn=settings.database_url,
         min_size=2,
-        max_size=20,
+        # размер пула — параметр DB_POOL_MAX (по умолчанию 20) для опыта с настройкой в ДЗ 2
+        max_size=int(os.environ.get("DB_POOL_MAX", 20)),
         server_settings={"search_path": f"{settings.db_schema},public"}
     )
     return pool

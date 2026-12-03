@@ -109,3 +109,45 @@ docker compose exec api python load/sloi.py --url /summary
 docker compose exec api python load/sloi.py --url "/slots/available?service_id=1"
 docker compose exec api python load/sloi.py --url /appointments
 ```
+
+---
+
+## Нагрузочное испытание (ДЗ 2)
+
+Тест на k6 — [`load/k6_dz2.js`](load/k6_dz2.js). Модель нагрузки открытая (`constant-arrival-rate`), частота задаётся в запросах в секунду. Сценарии:
+
+| `SCENARIO` | Что делает |
+| :--- | :--- |
+| `mixed` | смешанный профиль: операции по весам профиля нагрузки (таблица `PROFILE` в тесте) |
+| `heavy` | только самая тяжёлая операция по замерам ДЗ 1 — `GET /summary` |
+| `race` | вспомогательная проверка: `RATE` пользователей одновременно записываются на один слот |
+
+Порог записан в тесте (`thresholds`): p95 < 500 мс и доля ошибок < 1 %. Вход (`POST /api/login`) выполняется один раз в `setup()` и в результаты не попадает. Отказы по правилам варианта (409 — слот занят, 400 — слот короче нормы услуги) — ожидаемые ответы, а не ошибки.
+
+Перед испытанием база наполняется заново:
+```bash
+docker compose exec api python db/seed.py work
+```
+
+Одна ступень (частота `RATE`, длительность `DURATION`):
+```bash
+docker run --rm --network container:konstantin_simonov_app -v "${PWD}/load:/scripts" \
+  -e SCENARIO=mixed -e RATE=8 -e DURATION=30s -e BASE_URL=http://localhost:8000 \
+  grafana/k6:0.55.0 run /scripts/k6_dz2.js
+```
+
+Ступенчатое испытание целиком (перед каждой ступенью — наполнение базы и ожидание простоя процессора; раз в секунду снимаются процессор и память контейнеров и соединения из `pg_stat_activity`; результаты — в `load/results/<tag>/`):
+```bash
+python load/dz2_run.py --scenario mixed --rates 2,4,8,16,32,64,128 --tag mixed
+python load/dz2_run.py --scenario heavy --rates 1,2,4,8 --tag heavy --all --pyspy-rate 4
+```
+
+Профиль под нагрузкой снимается py-spy в контейнере приложения (`--pyspy-rate`), разбор и флеймграф:
+```bash
+python load/flame.py load/results/heavy/profile_4.txt --png figures_dz2/flame.png
+```
+
+Параметры опыта с настройкой (по умолчанию — исходные значения): `UVICORN_WORKERS` (число рабочих процессов, 1) и `DB_POOL_MAX` (размер пула соединений, 20):
+```bash
+UVICORN_WORKERS=4 docker compose up -d api
+```

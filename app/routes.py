@@ -482,8 +482,12 @@ async def api_available_slots(
     """
     params = []
     if date:
-        params.append(date)
-        query += f" AND DATE(s.start_time) = ${len(params)}"
+        try:
+            from datetime import datetime as dt_cls
+            params.append(dt_cls.strptime(date, "%Y-%m-%d").date())
+            query += f" AND DATE(s.start_time) = ${len(params)}"
+        except Exception:
+            pass
 
     query += " ORDER BY s.start_time ASC LIMIT 100"
     records = await db.fetch(query, *params)
@@ -554,36 +558,39 @@ async def book_slot_internal(db, service_id: int, slot_id: int, client_name: str
     if not service:
         raise HTTPException(status_code=404, detail="Услуга не найдена")
 
-    # 2. Проверяем слот
-    slot = await db.fetchrow("SELECT * FROM slots WHERE id = $1", slot_id)
-    if not slot:
-        raise HTTPException(status_code=404, detail="Слот не найден")
+    # Проверка и занятие слота выполняются в одной транзакции под блокировкой строки слота:
+    # без неё два одновременных запроса читали is_available = TRUE и оба создавали запись (ДЗ 2).
+    async with db.transaction():
+        # 2. Проверяем слот (строка блокируется до конца транзакции)
+        slot = await db.fetchrow("SELECT * FROM slots WHERE id = $1 FOR UPDATE", slot_id)
+        if not slot:
+            raise HTTPException(status_code=404, detail="Слот не найден")
 
-    if not slot["is_available"]:
-        raise HTTPException(status_code=409, detail="Слот уже занят или недоступен для бронирования")
+        if not slot["is_available"]:
+            raise HTTPException(status_code=409, detail="Слот уже занят или недоступен для бронирования")
 
-    # 3. Проверяем длительность
-    dur_min = (slot["end_time"] - slot["start_time"]).total_seconds() / 60
-    if dur_min < service["duration_minutes"]:
-        raise HTTPException(status_code=400, detail="Длительность слота меньше необходимой для услуги")
+        # 3. Проверяем длительность
+        dur_min = (slot["end_time"] - slot["start_time"]).total_seconds() / 60
+        if dur_min < service["duration_minutes"]:
+            raise HTTPException(status_code=400, detail="Длительность слота меньше необходимой для услуги")
 
-    # 4. Проверяем наложение (нет ли активных записей на этот слот или время)
-    conflict = await db.fetchrow(
-        "SELECT id FROM appointments WHERE slot_id = $1 AND status = 'active'",
-        slot_id
-    )
-    if conflict:
-        raise HTTPException(status_code=409, detail="На данный слот уже существует активная запись")
+        # 4. Проверяем наложение (нет ли активных записей на этот слот или время)
+        conflict = await db.fetchrow(
+            "SELECT id FROM appointments WHERE slot_id = $1 AND status = 'active'",
+            slot_id
+        )
+        if conflict:
+            raise HTTPException(status_code=409, detail="На данный слот уже существует активная запись")
 
-    # 5. Создаем запись
-    now = datetime.datetime.now()
-    app_id = await db.fetchval("""
-        INSERT INTO appointments (specialist_id, service_id, slot_id, client_name, client_phone, status, created_at)
-        VALUES ($1, $2, $3, $4, $5, 'active', $6)
-        RETURNING id
-    """, slot["specialist_id"], service_id, slot_id, client_name, client_phone, now)
+        # 5. Создаем запись
+        now = datetime.datetime.now()
+        app_id = await db.fetchval("""
+            INSERT INTO appointments (specialist_id, service_id, slot_id, client_name, client_phone, status, created_at)
+            VALUES ($1, $2, $3, $4, $5, 'active', $6)
+            RETURNING id
+        """, slot["specialist_id"], service_id, slot_id, client_name, client_phone, now)
 
-    # 6. Занимаем слот
-    await db.execute("UPDATE slots SET is_available = FALSE WHERE id = $1", slot_id)
+        # 6. Занимаем слот
+        await db.execute("UPDATE slots SET is_available = FALSE WHERE id = $1", slot_id)
 
     return app_id

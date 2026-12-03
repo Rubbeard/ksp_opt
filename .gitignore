@@ -16,3 +16,4 @@ report_template_extracted.txt
 *.tmp
 .DS_Store
 Thumbs.db
+load/wheels/
