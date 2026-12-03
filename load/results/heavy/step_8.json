@@ -1,0 +1,113 @@
+{
+  "scenario": "heavy",
+  "rate": 8,
+  "duration": "30s",
+  "reqs": 208,
+  "actual_rps": 6.0811960815482085,
+  "iterations": 208,
+  "dropped_iterations": 32,
+  "med": 3998.204045,
+  "p95": 6307.159909,
+  "p99": 8370.493157370007,
+  "max": 12435.559268,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "race_success": 0,
+  "thresholds_ok": false,
+  "by_op": {
+    "summary": {
+      "count": 208,
+      "med": 3998.204045,
+      "p95": 6307.159909,
+      "max": 12435.559268
+    }
+  },
+  "t_start": 1796327169.030129,
+  "t_end": 1796327203.8987503,
+  "idle_before": true,
+  "k6_error_lines": [
+    "time=\"2026-12-03T19:46:43Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed\""
+  ],
+  "k6_error_lines_total": 1,
+  "pg_top": [
+    [
+      "208",
+      "22402.2",
+      "107.70",
+      "SELECT id, specialist_id, is_available FROM slots"
+    ],
+    [
+      "208",
+      "2565.3",
+      "12.33",
+      "SELECT id, specialist_id, status FROM appointments"
+    ],
+    [
+      "208",
+      "3.8",
+      "0.02",
+      "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+    ],
+    [
+      "209",
+      "1.6",
+      "0.01",
+      "RESET ALL"
+    ],
+    [
+      "209",
+      "0.8",
+      "0.00",
+      "SELECT pg_advisory_unlock_all()"
+    ],
+    [
+      "209",
+      "0.1",
+      "0.00",
+      "CLOSE ALL"
+    ],
+    [
+      "209",
+      "0.1",
+      "0.00",
+      "UNLISTEN *"
+    ],
+    [
+      "1",
+      "0.0",
+      "0.01",
+      "SELECT id, username, password_hash FROM users WHERE username = $1"
+    ]
+  ],
+  "double_booked_slots": 0,
+  "log_5xx": 0,
+  "log_tracebacks": 0,
+  "log_errors_sample": [],
+  "res": {
+    "app_cpu": [
+      94.4,
+      104.3
+    ],
+    "db_cpu": [
+      31.5,
+      56.7
+    ],
+    "app_mem_mb": [
+      322.8,
+      714.7
+    ],
+    "db_mem_mb": [
+      1159.3,
+      1188.9
+    ],
+    "conn_all": [
+      20.0,
+      21
+    ],
+    "conn_active": [
+      0.5,
+      6
+    ]
+  }
+}

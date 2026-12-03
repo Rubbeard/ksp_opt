@@ -1,0 +1,166 @@
+{
+  "scenario": "mixed",
+  "rate": 2,
+  "duration": "30s",
+  "reqs": 61,
+  "actual_rps": 2.022525969858447,
+  "iterations": 61,
+  "dropped_iterations": 0,
+  "med": 7.906335,
+  "p95": 20.399502,
+  "p99": 31.005057399999995,
+  "max": 32.606545,
+  "error_rate": 0.21311475409836064,
+  "unexpected": 13,
+  "rule_rejects": 3,
+  "thresholds_ok": false,
+  "by_op": {
+    "journal": {
+      "count": 18,
+      "med": 15.138703,
+      "p95": 19.5768482,
+      "max": 20.399502
+    },
+    "journal_active": {
+      "count": 6,
+      "med": 17.9464245,
+      "p95": 28.23864075,
+      "max": 29.937399
+    },
+    "card": {
+      "count": 16,
+      "med": 7.3004335000000005,
+      "p95": 15.444036999999998,
+      "max": 32.606545
+    },
+    "slots": {
+      "count": 13,
+      "med": 2.530543,
+      "p95": 3.533506799999997,
+      "max": 4.662609
+    },
+    "booking": {
+      "count": 6,
+      "med": 4.507849,
+      "p95": 7.21092525,
+      "max": 7.950353
+    },
+    "cancel": {
+      "count": 2,
+      "med": 6.87167,
+      "p95": 8.4250898,
+      "max": 8.597692
+    }
+  },
+  "t_start": 1796326278.204995,
+  "t_end": 1796326309.1897953,
+  "idle_before": false,
+  "k6_error_lines": [
+    "time=\"2026-12-03T19:31:18Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:19Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:21Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:21Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:30Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:31Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:32Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:40Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:42Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:44Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:46Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:47Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:48Z\" level=error msg=\"konstantin_simonov slots -> 500 \" source=console",
+    "time=\"2026-12-03T19:31:48Z\" level=error msg=\"thresholds on metrics 'http_req_failed{scenario:mixed}' have been crossed\""
+  ],
+  "k6_error_lines_total": 14,
+  "pg_top": [
+    [
+      "18",
+      "48.4",
+      "2.69",
+      "SELECT COUNT(*) FROM appointments"
+    ],
+    [
+      "6",
+      "28.3",
+      "4.72",
+      "SELECT COUNT(*) FROM appointments WHERE status = $1"
+    ],
+    [
+      "24",
+      "4.6",
+      "0.19",
+      "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+    ],
+    [
+      "480",
+      "3.2",
+      "0.01",
+      "SELECT start_time, end_time FROM slots WHERE id = $1"
+    ],
+    [
+      "480",
+      "2.9",
+      "0.01",
+      "SELECT full_name, specialization FROM specialists WHERE id = $1"
+    ],
+    [
+      "480",
+      "1.8",
+      "0.00",
+      "SELECT name, duration_minutes, price FROM services WHERE id = $1"
+    ],
+    [
+      "3",
+      "0.8",
+      "0.25",
+      "INSERT INTO appointments (specialist_id, service_id, slot_id, client_name, client_phone, status, created_at) "
+    ],
+    [
+      "49",
+      "0.6",
+      "0.01",
+      "SELECT * FROM services WHERE id = $1"
+    ]
+  ],
+  "double_booked_slots": 0,
+  "log_5xx": 27,
+  "log_tracebacks": 54,
+  "log_errors_sample": [
+    "INFO:     172.20.0.4:46820 - \"GET /slots/available?service_id=2&date=2026-10-10 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46828 - \"GET /slots/available?service_id=2&date=2026-10-11 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46830 - \"GET /slots/available?service_id=2&date=2026-10-12 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46836 - \"GET /slots/available?service_id=2&date=2026-10-13 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46838 - \"GET /slots/available?service_id=2&date=2026-10-14 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46846 - \"GET /slots/available?service_id=2&date=2026-10-15 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46856 - \"GET /slots/available?service_id=2&date=2026-10-16 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46868 - \"GET /slots/available?service_id=2&date=2026-10-17 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46880 - \"GET /slots/available?service_id=2&date=2026-10-18 HTTP/1.1\" 500 Internal Server Error",
+    "INFO:     172.20.0.4:46888 - \"GET /slots/available?service_id=2&date=2026-10-19 HTTP/1.1\" 500 Internal Server Error"
+  ],
+  "res": {
+    "app_cpu": [
+      3.2,
+      6.5
+    ],
+    "db_cpu": [
+      7.9,
+      11.4
+    ],
+    "app_mem_mb": [
+      44.3,
+      44.8
+    ],
+    "db_mem_mb": [
+      260.5,
+      261.0
+    ],
+    "conn_all": [
+      2.0,
+      2
+    ],
+    "conn_active": [
+      0.0,
+      0
+    ]
+  }
+}

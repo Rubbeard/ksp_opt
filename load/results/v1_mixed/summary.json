@@ -1,0 +1,1008 @@
+[
+  {
+    "scenario": "mixed",
+    "rate": 2,
+    "duration": "30s",
+    "reqs": 60,
+    "actual_rps": 1.986866424501658,
+    "iterations": 60,
+    "dropped_iterations": 0,
+    "med": 11.971240000000002,
+    "p95": 22.582670699999994,
+    "p99": 44.94483413999995,
+    "max": 53.371364,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "journal": {
+        "count": 19,
+        "med": 16.008953,
+        "p95": 25.23923059999993,
+        "max": 53.371364
+      },
+      "journal_active": {
+        "count": 8,
+        "med": 19.263513,
+        "p95": 24.150731099999998,
+        "max": 25.065433
+      },
+      "card": {
+        "count": 12,
+        "med": 6.379614,
+        "p95": 22.70868824999998,
+        "max": 39.08911
+      },
+      "slots": {
+        "count": 15,
+        "med": 10.803726,
+        "p95": 11.9195591,
+        "max": 12.137992
+      },
+      "booking": {
+        "count": 3,
+        "med": 6.254081,
+        "p95": 11.5302896,
+        "max": 12.116535
+      },
+      "cancel": {
+        "count": 3,
+        "med": 4.362887,
+        "p95": 8.1525251,
+        "max": 8.573596
+      }
+    },
+    "t_start": 1796326339.2652876,
+    "t_end": 1796326370.256703,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "29",
+        "231.9",
+        "8.00",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "19",
+        "35.8",
+        "1.88",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "8",
+        "32.6",
+        "4.07",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "27",
+        "5.6",
+        "0.21",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "540",
+        "4.4",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ],
+      [
+        "540",
+        "3.9",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ],
+      [
+        "540",
+        "2.4",
+        "0.00",
+        "SELECT name, duration_minutes, price FROM services WHERE id = $1"
+      ],
+      [
+        "3",
+        "0.6",
+        "0.19",
+        "INSERT INTO appointments (specialist_id, service_id, slot_id, client_name, client_phone, status, created_at)"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        3.3,
+        12.7
+      ],
+      "db_cpu": [
+        9.5,
+        32.7
+      ],
+      "app_mem_mb": [
+        42.8,
+        43.3
+      ],
+      "db_mem_mb": [
+        273.7,
+        275.5
+      ],
+      "conn_all": [
+        2.0,
+        2
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ]
+    }
+  },
+  {
+    "scenario": "mixed",
+    "rate": 4,
+    "duration": "30s",
+    "reqs": 120,
+    "actual_rps": 3.978373716693529,
+    "iterations": 120,
+    "dropped_iterations": 0,
+    "med": 10.988224500000001,
+    "p95": 18.3983111,
+    "p99": 19.78266615,
+    "max": 19.879876,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "journal": {
+        "count": 34,
+        "med": 15.816643500000001,
+        "p95": 19.14145765,
+        "max": 19.879876
+      },
+      "journal_active": {
+        "count": 12,
+        "med": 17.5926725,
+        "p95": 19.63912875,
+        "max": 19.858422
+      },
+      "card": {
+        "count": 24,
+        "med": 6.621181,
+        "p95": 9.4928299,
+        "max": 10.682429
+      },
+      "slots": {
+        "count": 36,
+        "med": 10.5926105,
+        "p95": 12.84552425,
+        "max": 14.74233
+      },
+      "booking": {
+        "count": 14,
+        "med": 5.466628,
+        "p95": 7.59210575,
+        "max": 8.142139
+      }
+    },
+    "t_start": 1796326379.02065,
+    "t_end": 1796326410.069073,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "50",
+        "401.9",
+        "8.04",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "34",
+        "68.5",
+        "2.01",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "12",
+        "52.5",
+        "4.37",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "46",
+        "9.4",
+        "0.20",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "920",
+        "6.0",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ],
+      [
+        "920",
+        "5.8",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ],
+      [
+        "920",
+        "3.3",
+        "0.00",
+        "SELECT name, duration_minutes, price FROM services WHERE id = $1"
+      ],
+      [
+        "14",
+        "1.9",
+        "0.14",
+        "INSERT INTO appointments (specialist_id, service_id, slot_id, client_name, client_phone, status, created_at)"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        3.8,
+        8.4
+      ],
+      "db_cpu": [
+        10.8,
+        32.5
+      ],
+      "app_mem_mb": [
+        42.9,
+        43.6
+      ],
+      "db_mem_mb": [
+        341.5,
+        344.5
+      ],
+      "conn_all": [
+        2.0,
+        2
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ]
+    }
+  },
+  {
+    "scenario": "mixed",
+    "rate": 8,
+    "duration": "30s",
+    "reqs": 241,
+    "actual_rps": 7.98433901493969,
+    "iterations": 241,
+    "dropped_iterations": 0,
+    "med": 11.051958,
+    "p95": 22.273129,
+    "p99": 149.9439501999999,
+    "max": 177.44531,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 1,
+    "thresholds_ok": true,
+    "by_op": {
+      "journal": {
+        "count": 55,
+        "med": 15.04446,
+        "p95": 24.993318099999993,
+        "max": 46.543295
+      },
+      "journal_active": {
+        "count": 20,
+        "med": 18.270044499999997,
+        "p95": 22.457638700000004,
+        "max": 24.498708
+      },
+      "card": {
+        "count": 59,
+        "med": 6.479138,
+        "p95": 9.722900699999984,
+        "max": 13.379208
+      },
+      "slots": {
+        "count": 72,
+        "med": 11.109927500000001,
+        "p95": 12.66867025,
+        "max": 61.88721
+      },
+      "booking": {
+        "count": 26,
+        "med": 4.895644,
+        "p95": 7.926274749999999,
+        "max": 48.789621
+      },
+      "cancel": {
+        "count": 5,
+        "med": 4.877797,
+        "p95": 5.7890254,
+        "max": 5.899897
+      },
+      "summary": {
+        "count": 4,
+        "med": 163.8172455,
+        "p95": 176.280719,
+        "max": 177.44531
+      }
+    },
+    "t_start": 1796326418.8521762,
+    "t_end": 1796326449.8127656,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "86",
+        "699.8",
+        "8.14",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "4",
+        "163.3",
+        "40.82",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "55",
+        "128.4",
+        "2.33",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "20",
+        "87.4",
+        "4.37",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "4",
+        "40.8",
+        "10.21",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "75",
+        "15.3",
+        "0.20",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "1500",
+        "10.2",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ],
+      [
+        "1500",
+        "10.1",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        7.0,
+        20.6
+      ],
+      "db_cpu": [
+        13.6,
+        32.2
+      ],
+      "app_mem_mb": [
+        47.0,
+        53.1
+      ],
+      "db_mem_mb": [
+        407.9,
+        411.0
+      ],
+      "conn_all": [
+        2.0,
+        2
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ]
+    }
+  },
+  {
+    "scenario": "mixed",
+    "rate": 16,
+    "duration": "30s",
+    "reqs": 480,
+    "actual_rps": 15.913633546054305,
+    "iterations": 480,
+    "dropped_iterations": 0,
+    "med": 11.4148505,
+    "p95": 37.787541049999874,
+    "p99": 153.87804998999994,
+    "max": 168.560427,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "journal": {
+        "count": 112,
+        "med": 15.3362385,
+        "p95": 21.979239649999975,
+        "max": 106.86268
+      },
+      "journal_active": {
+        "count": 57,
+        "med": 18.449865,
+        "p95": 23.350660199999997,
+        "max": 25.688034
+      },
+      "card": {
+        "count": 115,
+        "med": 6.942882,
+        "p95": 34.19458969999999,
+        "max": 115.501378
+      },
+      "slots": {
+        "count": 143,
+        "med": 11.013946,
+        "p95": 14.454322800000003,
+        "max": 105.846004
+      },
+      "booking": {
+        "count": 36,
+        "med": 5.5334865,
+        "p95": 8.533976,
+        "max": 104.885295
+      },
+      "cancel": {
+        "count": 7,
+        "med": 4.871977,
+        "p95": 26.15117189999998,
+        "max": 34.715967
+      },
+      "summary": {
+        "count": 10,
+        "med": 155.1205895,
+        "p95": 166.17548415,
+        "max": 168.560427
+      }
+    },
+    "t_start": 1796326458.5116887,
+    "t_end": 1796326489.5133839,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "157",
+        "1269.4",
+        "8.09",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "10",
+        "329.1",
+        "32.91",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "112",
+        "256.8",
+        "2.29",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "57",
+        "250.9",
+        "4.40",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "10",
+        "100.5",
+        "10.05",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "169",
+        "33.5",
+        "0.20",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "3380",
+        "21.9",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ],
+      [
+        "3380",
+        "20.8",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        12.5,
+        44.7
+      ],
+      "db_cpu": [
+        19.6,
+        34.2
+      ],
+      "app_mem_mb": [
+        60.2,
+        76.8
+      ],
+      "db_mem_mb": [
+        476.7,
+        480.3
+      ],
+      "conn_all": [
+        2.9,
+        3
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ]
+    }
+  },
+  {
+    "scenario": "mixed",
+    "rate": 32,
+    "duration": "30s",
+    "reqs": 961,
+    "actual_rps": 31.852994672457935,
+    "iterations": 961,
+    "dropped_iterations": 0,
+    "med": 10.89609,
+    "p95": 80.407374,
+    "p99": 161.56452339999993,
+    "max": 264.757739,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 2,
+    "thresholds_ok": true,
+    "by_op": {
+      "journal": {
+        "count": 236,
+        "med": 15.439074,
+        "p95": 78.259608,
+        "max": 261.35589
+      },
+      "journal_active": {
+        "count": 108,
+        "med": 17.904550999999998,
+        "p95": 94.35103799999997,
+        "max": 236.874836
+      },
+      "card": {
+        "count": 202,
+        "med": 6.473523500000001,
+        "p95": 64.09794969999999,
+        "max": 132.317363
+      },
+      "slots": {
+        "count": 273,
+        "med": 10.576482,
+        "p95": 14.301665199999997,
+        "max": 130.077251
+      },
+      "booking": {
+        "count": 108,
+        "med": 4.6525,
+        "p95": 9.19476454999998,
+        "max": 107.610985
+      },
+      "cancel": {
+        "count": 20,
+        "med": 4.604334,
+        "p95": 41.767629450000065,
+        "max": 135.177167
+      },
+      "summary": {
+        "count": 14,
+        "med": 159.146972,
+        "p95": 209.84031864999997,
+        "max": 264.757739
+      }
+    },
+    "t_start": 1796326499.299139,
+    "t_end": 1796326530.501839,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "287",
+        "2266.6",
+        "7.90",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "14",
+        "553.8",
+        "39.56",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "236",
+        "475.7",
+        "2.02",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "108",
+        "446.7",
+        "4.14",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "14",
+        "141.4",
+        "10.10",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "344",
+        "69.0",
+        "0.20",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "6880",
+        "47.1",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ],
+      [
+        "6880",
+        "42.6",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        19.6,
+        57.3
+      ],
+      "db_cpu": [
+        29.4,
+        54.9
+      ],
+      "app_mem_mb": [
+        72.1,
+        80.4
+      ],
+      "db_mem_mb": [
+        554.5,
+        561.8
+      ],
+      "conn_all": [
+        7.4,
+        9
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ]
+    }
+  },
+  {
+    "scenario": "mixed",
+    "rate": 64,
+    "duration": "30s",
+    "reqs": 1921,
+    "actual_rps": 63.66752144451545,
+    "iterations": 1921,
+    "dropped_iterations": 0,
+    "med": 12.171845,
+    "p95": 172.322139,
+    "p99": 392.49873819999976,
+    "max": 863.701861,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 14,
+    "thresholds_ok": true,
+    "by_op": {
+      "journal": {
+        "count": 468,
+        "med": 15.846356,
+        "p95": 176.91999364999995,
+        "max": 853.623547
+      },
+      "journal_active": {
+        "count": 193,
+        "med": 18.955847,
+        "p95": 189.45599799999994,
+        "max": 863.701861
+      },
+      "card": {
+        "count": 420,
+        "med": 6.875140999999999,
+        "p95": 143.99255664999967,
+        "max": 479.564973
+      },
+      "slots": {
+        "count": 593,
+        "med": 10.52318,
+        "p95": 140.8897502,
+        "max": 432.775966
+      },
+      "booking": {
+        "count": 176,
+        "med": 4.347982999999999,
+        "p95": 161.90297149999998,
+        "max": 553.608377
+      },
+      "cancel": {
+        "count": 38,
+        "med": 3.5989995,
+        "p95": 130.2363635,
+        "max": 204.960046
+      },
+      "summary": {
+        "count": 33,
+        "med": 173.250939,
+        "p95": 360.17274979999985,
+        "max": 451.505534
+      }
+    },
+    "t_start": 1796326539.2956448,
+    "t_end": 1796326570.279278,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "607",
+        "4910.5",
+        "8.09",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "33",
+        "1286.9",
+        "39.00",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "468",
+        "946.1",
+        "2.02",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "193",
+        "798.1",
+        "4.14",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "33",
+        "351.2",
+        "10.64",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "661",
+        "137.5",
+        "0.21",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "13220",
+        "90.9",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ],
+      [
+        "13220",
+        "87.1",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        38.1,
+        65.7
+      ],
+      "db_cpu": [
+        54.5,
+        76.6
+      ],
+      "app_mem_mb": [
+        82.7,
+        101.4
+      ],
+      "db_mem_mb": [
+        650.2,
+        659.5
+      ],
+      "conn_all": [
+        17.8,
+        20
+      ],
+      "conn_active": [
+        0.3,
+        1
+      ]
+    }
+  },
+  {
+    "scenario": "mixed",
+    "rate": 128,
+    "duration": "30s",
+    "reqs": 3250,
+    "actual_rps": 81.22609998969533,
+    "iterations": 3250,
+    "dropped_iterations": 591,
+    "med": 5182.4309754999995,
+    "p95": 9885.296478649996,
+    "p99": 15622.800534989992,
+    "max": 22656.061784,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 28,
+    "thresholds_ok": false,
+    "by_op": {
+      "journal": {
+        "count": 848,
+        "med": 5860.1415185000005,
+        "p95": 10135.967182100001,
+        "max": 17844.885702
+      },
+      "journal_active": {
+        "count": 339,
+        "med": 6106.510527,
+        "p95": 10136.8249643,
+        "max": 16960.562139
+      },
+      "card": {
+        "count": 681,
+        "med": 4983.059327,
+        "p95": 9789.758194,
+        "max": 17979.380166
+      },
+      "slots": {
+        "count": 962,
+        "med": 4978.2661365,
+        "p95": 9767.507640299998,
+        "max": 22656.061784
+      },
+      "booking": {
+        "count": 282,
+        "med": 2500.8632875000003,
+        "p95": 9491.878334899999,
+        "max": 17105.113324
+      },
+      "cancel": {
+        "count": 57,
+        "med": 5806.080069,
+        "p95": 9899.808562999999,
+        "max": 11501.528379
+      },
+      "summary": {
+        "count": 81,
+        "med": 5268.720382,
+        "p95": 10228.62838,
+        "max": 17384.218943
+      }
+    },
+    "t_start": 1796326578.9915233,
+    "t_end": 1796326619.831503,
+    "idle_before": true,
+    "k6_error_lines": [
+      "time=\"2026-12-03T19:36:59Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:mixed}' have been crossed\""
+    ],
+    "k6_error_lines_total": 1,
+    "pg_top": [
+      [
+        "976",
+        "8552.2",
+        "8.76",
+        "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+      ],
+      [
+        "81",
+        "2903.6",
+        "35.85",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "848",
+        "1945.7",
+        "2.29",
+        "SELECT COUNT(*) FROM appointments"
+      ],
+      [
+        "339",
+        "1482.4",
+        "4.37",
+        "SELECT COUNT(*) FROM appointments WHERE status = $1"
+      ],
+      [
+        "81",
+        "809.6",
+        "10.00",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "1187",
+        "304.7",
+        "0.26",
+        "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+      ],
+      [
+        "23740",
+        "260.3",
+        "0.01",
+        "SELECT start_time, end_time FROM slots WHERE id = $1"
+      ],
+      [
+        "23740",
+        "223.3",
+        "0.01",
+        "SELECT full_name, specialization FROM specialists WHERE id = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        77.0,
+        97.2
+      ],
+      "db_cpu": [
+        76.5,
+        131.7
+      ],
+      "app_mem_mb": [
+        104.2,
+        140.9
+      ],
+      "db_mem_mb": [
+        725.0,
+        729.4
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.4,
+        3
+      ]
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "scenario": "race",
+  "rate": 20,
+  "duration": "30s",
+  "reqs": 20,
+  "actual_rps": 102.17987688305763,
+  "iterations": 20,
+  "dropped_iterations": 0,
+  "med": 22.29525,
+  "p95": 23.74798165,
+  "p99": 26.441613929999995,
+  "max": 27.115022,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "race_success": 6,
+  "thresholds_ok": true,
+  "by_op": {}
+}

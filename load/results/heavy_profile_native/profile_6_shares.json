@@ -1,0 +1,334 @@
+{
+ "samples": 1927,
+ "total": [
+  [
+   "process 1:\"/usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1\"",
+   1927,
+   100.0
+  ],
+  [
+   "Command.__call__ (click/core.py)",
+   1927,
+   100.0
+  ],
+  [
+   "Server.run (uvicorn/server.py)",
+   1927,
+   100.0
+  ],
+  [
+   "run (uvicorn/main.py)",
+   1927,
+   100.0
+  ],
+  [
+   "Runner.run (asyncio/runners.py)",
+   1927,
+   100.0
+  ],
+  [
+   "asyncio_run (uvicorn/_compat.py)",
+   1927,
+   100.0
+  ],
+  [
+   "Command.main (click/core.py)",
+   1927,
+   100.0
+  ],
+  [
+   "Context.invoke (click/core.py)",
+   1927,
+   100.0
+  ],
+  [
+   "main (uvicorn/main.py)",
+   1927,
+   100.0
+  ],
+  [
+   "Command.invoke (click/core.py)",
+   1927,
+   100.0
+  ],
+  [
+   "<module> (uvicorn)",
+   1927,
+   100.0
+  ],
+  [
+   "uv_run (core.c)",
+   1910,
+   99.1
+  ],
+  [
+   "0x71ce92e5dca8 (libc.so.6)",
+   1910,
+   99.1
+  ],
+  [
+   "Loop__Loop__run (loop.c)",
+   1910,
+   99.1
+  ],
+  [
+   "Py_DECREF (object.h)",
+   1910,
+   99.1
+  ],
+  [
+   "Py_XDECREF (object.h)",
+   1910,
+   99.1
+  ],
+  [
+   "run_forever (loop.c)",
+   1910,
+   99.1
+  ],
+  [
+   "Loop__run (loop.c)",
+   1910,
+   99.1
+  ],
+  [
+   "run_until_complete (loop.c)",
+   1910,
+   99.1
+  ],
+  [
+   "uv__io_poll (linux.c)",
+   1480,
+   76.8
+  ],
+  [
+   "uv__read (stream.c)",
+   1477,
+   76.6
+  ],
+  [
+   "uv__stream_io (stream.c)",
+   1477,
+   76.6
+  ],
+  [
+   "loop___uv_stream_on_read (loop.c)",
+   1456,
+   75.6
+  ],
+  [
+   "loop___uv_stream_on_read_impl (loop.c)",
+   1456,
+   75.6
+  ],
+  [
+   "data_received (protocol.c)",
+   1452,
+   75.4
+  ]
+ ],
+ "self": [
+  [
+   "make_record (recordobj.c)",
+   996,
+   51.7
+  ],
+  [
+   "compute_summary (routes.py)",
+   192,
+   10.0
+  ],
+  [
+   "record_traverse (recordobj.c)",
+   146,
+   7.6
+  ],
+  [
+   "Py_DECREF (object.h)",
+   113,
+   5.9
+  ],
+  [
+   "record_item_by_name (recordobj.c)",
+   82,
+   4.3
+  ],
+  [
+   "PreparedStatementState__decode_row (protocol.c)",
+   38,
+   2.0
+  ],
+  [
+   "record_dealloc (recordobj.c)",
+   29,
+   1.5
+  ],
+  [
+   "0x71ce92ece72e (libc.so.6)",
+   28,
+   1.5
+  ],
+  [
+   "pgproto_int4_decode (pgproto.c)",
+   22,
+   1.1
+  ],
+  [
+   "pgproto_decode_pg_string (pgproto.c)",
+   15,
+   0.8
+  ],
+  [
+   "__Pyx_State_FindModule (protocol.c)",
+   14,
+   0.7
+  ],
+  [
+   "Py_INCREF (object.h)",
+   13,
+   0.7
+  ],
+  [
+   "__Pyx__PyModule_GetState (protocol.c)",
+   13,
+   0.7
+  ],
+  [
+   "CoreProtocol__parse_data_msgs (protocol.c)",
+   12,
+   0.6
+  ],
+  [
+   "ReadBuffer_take_message (pgproto.c)",
+   11,
+   0.6
+  ],
+  [
+   "record_desc_make_record (recordobj.c)",
+   10,
+   0.5
+  ],
+  [
+   "find_module_state_by_def (recordobj.c)",
+   10,
+   0.5
+  ],
+  [
+   "pgproto_frb_check (pgproto.c)",
+   8,
+   0.4
+  ],
+  [
+   "fstatat64 (libc.so.6)",
+   8,
+   0.4
+  ],
+  [
+   "summary_page (routes.py)",
+   8,
+   0.4
+  ],
+  [
+   "0x71ce90773690 (asyncpg/protocol/protocol.cpython-311-x86_64-linux-gnu.so)",
+   7,
+   0.4
+  ],
+  [
+   "unpack_uint32 (hton.h)",
+   6,
+   0.3
+  ],
+  [
+   "ReadBuffer__try_read_bytes (pgproto.c)",
+   6,
+   0.3
+  ],
+  [
+   "record_subscript (recordobj.c)",
+   5,
+   0.3
+  ],
+  [
+   "0x71ce9136abaf (pydantic_core/_pydantic_core.cpython-311-x86_64-linux-gnu.so)",
+   5,
+   0.3
+  ]
+ ],
+ "lines": [
+  [
+   "summary_page (routes.py:329)",
+   87,
+   4.5
+  ],
+  [
+   "compute_summary (routes.py:382)",
+   86,
+   4.5
+  ],
+  [
+   "compute_summary (routes.py:381)",
+   61,
+   3.2
+  ],
+  [
+   "compute_summary (routes.py:383)",
+   39,
+   2.0
+  ],
+  [
+   "compute_summary (routes.py:360)",
+   19,
+   1.0
+  ],
+  [
+   "compute_summary (routes.py:380)",
+   19,
+   1.0
+  ],
+  [
+   "compute_summary (routes.py:365)",
+   18,
+   0.9
+  ],
+  [
+   "compute_summary (routes.py:384)",
+   16,
+   0.8
+  ],
+  [
+   "summary_page (routes.py:330)",
+   14,
+   0.7
+  ],
+  [
+   "compute_summary (routes.py:366)",
+   14,
+   0.7
+  ],
+  [
+   "compute_summary (routes.py:364)",
+   11,
+   0.6
+  ],
+  [
+   "compute_summary (routes.py:361)",
+   8,
+   0.4
+  ],
+  [
+   "compute_summary (routes.py:370)",
+   5,
+   0.3
+  ],
+  [
+   "compute_summary (routes.py:363)",
+   3,
+   0.2
+  ],
+  [
+   "compute_summary (routes.py:369)",
+   3,
+   0.2
+  ]
+ ]
+}

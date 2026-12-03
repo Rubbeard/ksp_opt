@@ -1,0 +1,134 @@
+{
+  "scenario": "mixed",
+  "rate": 4,
+  "duration": "30s",
+  "reqs": 120,
+  "actual_rps": 3.978373716693529,
+  "iterations": 120,
+  "dropped_iterations": 0,
+  "med": 10.988224500000001,
+  "p95": 18.3983111,
+  "p99": 19.78266615,
+  "max": 19.879876,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "thresholds_ok": true,
+  "by_op": {
+    "journal": {
+      "count": 34,
+      "med": 15.816643500000001,
+      "p95": 19.14145765,
+      "max": 19.879876
+    },
+    "journal_active": {
+      "count": 12,
+      "med": 17.5926725,
+      "p95": 19.63912875,
+      "max": 19.858422
+    },
+    "card": {
+      "count": 24,
+      "med": 6.621181,
+      "p95": 9.4928299,
+      "max": 10.682429
+    },
+    "slots": {
+      "count": 36,
+      "med": 10.5926105,
+      "p95": 12.84552425,
+      "max": 14.74233
+    },
+    "booking": {
+      "count": 14,
+      "med": 5.466628,
+      "p95": 7.59210575,
+      "max": 8.142139
+    }
+  },
+  "t_start": 1796326379.02065,
+  "t_end": 1796326410.069073,
+  "idle_before": true,
+  "k6_error_lines": [],
+  "k6_error_lines_total": 0,
+  "pg_top": [
+    [
+      "50",
+      "401.9",
+      "8.04",
+      "SELECT s.id, s.specialist_id, s.start_time, s.end_time, EXTRACT($2 FROM (s.end_time - s.start_t"
+    ],
+    [
+      "34",
+      "68.5",
+      "2.01",
+      "SELECT COUNT(*) FROM appointments"
+    ],
+    [
+      "12",
+      "52.5",
+      "4.37",
+      "SELECT COUNT(*) FROM appointments WHERE status = $1"
+    ],
+    [
+      "46",
+      "9.4",
+      "0.20",
+      "SELECT id, full_name FROM specialists ORDER BY full_name LIMIT $1"
+    ],
+    [
+      "920",
+      "6.0",
+      "0.01",
+      "SELECT start_time, end_time FROM slots WHERE id = $1"
+    ],
+    [
+      "920",
+      "5.8",
+      "0.01",
+      "SELECT full_name, specialization FROM specialists WHERE id = $1"
+    ],
+    [
+      "920",
+      "3.3",
+      "0.00",
+      "SELECT name, duration_minutes, price FROM services WHERE id = $1"
+    ],
+    [
+      "14",
+      "1.9",
+      "0.14",
+      "INSERT INTO appointments (specialist_id, service_id, slot_id, client_name, client_phone, status, created_at)"
+    ]
+  ],
+  "double_booked_slots": 0,
+  "log_5xx": 0,
+  "log_tracebacks": 0,
+  "log_errors_sample": [],
+  "res": {
+    "app_cpu": [
+      3.8,
+      8.4
+    ],
+    "db_cpu": [
+      10.8,
+      32.5
+    ],
+    "app_mem_mb": [
+      42.9,
+      43.6
+    ],
+    "db_mem_mb": [
+      341.5,
+      344.5
+    ],
+    "conn_all": [
+      2.0,
+      2
+    ],
+    "conn_active": [
+      0.1,
+      1
+    ]
+  }
+}

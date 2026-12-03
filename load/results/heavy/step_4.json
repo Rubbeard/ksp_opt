@@ -1,0 +1,111 @@
+{
+  "scenario": "heavy",
+  "rate": 4,
+  "duration": "30s",
+  "reqs": 120,
+  "actual_rps": 3.999705523680672,
+  "iterations": 120,
+  "dropped_iterations": 0,
+  "med": 165.23942449999998,
+  "p95": 181.04371064999998,
+  "p99": 191.52958717,
+  "max": 199.0056,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "race_success": 0,
+  "thresholds_ok": true,
+  "by_op": {
+    "summary": {
+      "count": 120,
+      "med": 165.23942449999998,
+      "p95": 181.04371064999998,
+      "max": 199.0056
+    }
+  },
+  "t_start": 1796327129.6467085,
+  "t_end": 1796327160.213178,
+  "idle_before": true,
+  "k6_error_lines": [],
+  "k6_error_lines_total": 0,
+  "pg_top": [
+    [
+      "120",
+      "4256.2",
+      "35.47",
+      "SELECT id, specialist_id, is_available FROM slots"
+    ],
+    [
+      "120",
+      "1213.5",
+      "10.11",
+      "SELECT id, specialist_id, status FROM appointments"
+    ],
+    [
+      "120",
+      "2.3",
+      "0.02",
+      "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+    ],
+    [
+      "121",
+      "0.7",
+      "0.01",
+      "SELECT pg_advisory_unlock_all()"
+    ],
+    [
+      "121",
+      "0.5",
+      "0.00",
+      "RESET ALL"
+    ],
+    [
+      "121",
+      "0.1",
+      "0.00",
+      "CLOSE ALL"
+    ],
+    [
+      "121",
+      "0.1",
+      "0.00",
+      "UNLISTEN *"
+    ],
+    [
+      "1",
+      "0.0",
+      "0.01",
+      "SELECT id, username, password_hash FROM users WHERE username = $1"
+    ]
+  ],
+  "double_booked_slots": 0,
+  "log_5xx": 0,
+  "log_tracebacks": 0,
+  "log_errors_sample": [],
+  "res": {
+    "app_cpu": [
+      62.8,
+      73.8
+    ],
+    "db_cpu": [
+      22.8,
+      26.6
+    ],
+    "app_mem_mb": [
+      116.3,
+      116.9
+    ],
+    "db_mem_mb": [
+      1153.8,
+      1156.0
+    ],
+    "conn_all": [
+      20.0,
+      20
+    ],
+    "conn_active": [
+      0.1,
+      1
+    ]
+  }
+}

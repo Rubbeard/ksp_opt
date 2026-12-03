@@ -1,0 +1,43 @@
+{
+  "scenario": "mixed",
+  "rate": 2,
+  "duration": "10s",
+  "reqs": 36,
+  "actual_rps": 2.051946456812844,
+  "iterations": 21,
+  "dropped_iterations": 0,
+  "med": 12.568277,
+  "p95": 28.065434,
+  "p99": 69.29978760000004,
+  "max": 79.608376,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "thresholds_ok": true,
+  "by_op": {
+    "journal": {
+      "count": null,
+      "med": 13.628571,
+      "p95": 15.92620875,
+      "max": 16.584848
+    },
+    "journal_active": {
+      "count": null,
+      "med": 18.994692,
+      "p95": 70.73810229999998,
+      "max": 79.608376
+    },
+    "card": {
+      "count": null,
+      "med": 6.2660005000000005,
+      "p95": 22.93504325,
+      "max": 28.065434
+    },
+    "slots": {
+      "count": null,
+      "med": 11.130468,
+      "p95": 11.6058928,
+      "max": 11.697084
+    }
+  }
+}

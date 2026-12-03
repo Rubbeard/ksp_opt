@@ -128,6 +128,7 @@ def main():
     ap.add_argument("--no-reseed", action="store_true")
     ap.add_argument("--pyspy-rate", type=int, default=0, help="на этой ступени снять профиль py-spy")
     ap.add_argument("--pyspy-sec", type=int, default=20)
+    ap.add_argument("--pyspy-native", action="store_true", help="py-spy --native: кадры C-расширений")
     a = ap.parse_args()
 
     out_dir = LOAD_DIR / "results" / a.tag
@@ -152,6 +153,7 @@ def main():
             ensure_pyspy()
             spy = subprocess.Popen(["docker", "exec", APP, "sh", "-c",
                                     f"sleep 5; py-spy record --pid 1 --subprocesses --rate 100 --duration {a.pyspy_sec} "
+                                    f"{'--native ' if a.pyspy_native else ''}"
                                     f"--format raw --output /app/load/results/{a.tag}/profile_{rate}.txt"],
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         r = run_k6(a.scenario, rate, a.duration, f"results/{a.tag}/step_{rate}.json")

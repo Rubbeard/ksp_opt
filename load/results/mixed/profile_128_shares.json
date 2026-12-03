@@ -1,0 +1,334 @@
+{
+ "samples": 1625,
+ "total": [
+  [
+   "Context.invoke (click/core.py)",
+   1625,
+   100.0
+  ],
+  [
+   "Runner.run (asyncio/runners.py)",
+   1625,
+   100.0
+  ],
+  [
+   "<module> (uvicorn)",
+   1625,
+   100.0
+  ],
+  [
+   "run (uvicorn/main.py)",
+   1625,
+   100.0
+  ],
+  [
+   "Command.main (click/core.py)",
+   1625,
+   100.0
+  ],
+  [
+   "main (uvicorn/main.py)",
+   1625,
+   100.0
+  ],
+  [
+   "Command.__call__ (click/core.py)",
+   1625,
+   100.0
+  ],
+  [
+   "asyncio_run (uvicorn/_compat.py)",
+   1625,
+   100.0
+  ],
+  [
+   "Server.run (uvicorn/server.py)",
+   1625,
+   100.0
+  ],
+  [
+   "Command.invoke (click/core.py)",
+   1625,
+   100.0
+  ],
+  [
+   "process 1:\"/usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1\"",
+   1625,
+   100.0
+  ],
+  [
+   "TaskHandle._run_coro (anyio/_core/_tasks.py)",
+   628,
+   38.6
+  ],
+  [
+   "BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro (starlette/middleware/base.py)",
+   621,
+   38.2
+  ],
+  [
+   "ExceptionMiddleware.__call__ (starlette/middleware/exceptions.py)",
+   620,
+   38.2
+  ],
+  [
+   "wrap_app_handling_exceptions.<locals>.wrapped_app (starlette/_exception_handler.py)",
+   619,
+   38.1
+  ],
+  [
+   "AsyncExitStackMiddleware.__call__ (fastapi/middleware/asyncexitstack.py)",
+   617,
+   38.0
+  ],
+  [
+   "Router.__call__ (starlette/routing.py)",
+   616,
+   37.9
+  ],
+  [
+   "APIRouter.app (fastapi/routing.py)",
+   615,
+   37.8
+  ],
+  [
+   "_IncludedRouter.handle (fastapi/routing.py)",
+   604,
+   37.2
+  ],
+  [
+   "APIRouter.handle (fastapi/routing.py)",
+   602,
+   37.0
+  ],
+  [
+   "_IncludedRouter._handle_selected (fastapi/routing.py)",
+   599,
+   36.9
+  ],
+  [
+   "APIRoute.handle (fastapi/routing.py)",
+   592,
+   36.4
+  ],
+  [
+   "request_response.<locals>.app (fastapi/routing.py)",
+   592,
+   36.4
+  ],
+  [
+   "request_response.<locals>.app.<locals>.app (fastapi/routing.py)",
+   590,
+   36.3
+  ],
+  [
+   "get_request_handler.<locals>.app (fastapi/routing.py)",
+   571,
+   35.1
+  ]
+ ],
+ "self": [
+  [
+   "Runner.run (asyncio/runners.py)",
+   903,
+   55.6
+  ],
+  [
+   "Connection._do_execute (asyncpg/connection.py)",
+   131,
+   8.1
+  ],
+  [
+   "compute_summary (routes.py)",
+   98,
+   6.0
+  ],
+  [
+   "getmtime (<frozen genericpath>)",
+   62,
+   3.8
+  ],
+  [
+   "Environment.getattr (jinja2/environment.py)",
+   38,
+   2.3
+  ],
+  [
+   "summary_page (routes.py)",
+   25,
+   1.5
+  ],
+  [
+   "RequestResponseCycle.send (uvicorn/protocols/http/httptools_impl.py)",
+   22,
+   1.4
+  ],
+  [
+   "jsonable_encoder (fastapi/encoders.py)",
+   20,
+   1.2
+  ],
+  [
+   "escape (markupsafe/__init__.py)",
+   14,
+   0.9
+  ],
+  [
+   "appointments_page (routes.py)",
+   13,
+   0.8
+  ],
+  [
+   "Context.call (jinja2/runtime.py)",
+   12,
+   0.7
+  ],
+  [
+   "Connection.__execute (asyncpg/connection.py)",
+   10,
+   0.6
+  ],
+  [
+   "is_dataclass (dataclasses.py)",
+   9,
+   0.6
+  ],
+  [
+   "get_request_handler.<locals>.app (fastapi/routing.py)",
+   9,
+   0.6
+  ],
+  [
+   "api_available_slots (routes.py)",
+   8,
+   0.5
+  ],
+  [
+   "solve_dependencies (fastapi/dependencies/utils.py)",
+   8,
+   0.5
+  ],
+  [
+   "Markup.__new__ (markupsafe/__init__.py)",
+   8,
+   0.5
+  ],
+  [
+   "current_async_library (anyio/_core/_eventloop.py)",
+   7,
+   0.4
+  ],
+  [
+   "_StatementCache.get (asyncpg/connection.py)",
+   7,
+   0.4
+  ],
+  [
+   "Connection.execute (asyncpg/connection.py)",
+   6,
+   0.4
+  ],
+  [
+   "PoolConnectionProxyMeta._wrap_connection_method.<locals>.call_con_method (asyncpg/pool.py)",
+   6,
+   0.4
+  ],
+  [
+   "_IncludedRouter._match (fastapi/routing.py)",
+   6,
+   0.4
+  ],
+  [
+   "block_content (appointments_list.html)",
+   5,
+   0.3
+  ],
+  [
+   "JSONEncoder.iterencode (json/encoder.py)",
+   5,
+   0.3
+  ],
+  [
+   "BaseHTTPMiddleware.__call__ (starlette/middleware/base.py)",
+   5,
+   0.3
+  ]
+ ],
+ "lines": [
+  [
+   "appointments_page (routes.py:137)",
+   130,
+   8.0
+  ],
+  [
+   "appointments_page (routes.py:116)",
+   54,
+   3.3
+  ],
+  [
+   "appointments_page (routes.py:118)",
+   44,
+   2.7
+  ],
+  [
+   "appointments_page (routes.py:117)",
+   44,
+   2.7
+  ],
+  [
+   "summary_page (routes.py:329)",
+   25,
+   1.5
+  ],
+  [
+   "compute_summary (routes.py:382)",
+   24,
+   1.5
+  ],
+  [
+   "appointment_detail_page (routes.py:225)",
+   22,
+   1.4
+  ],
+  [
+   "compute_summary (routes.py:381)",
+   20,
+   1.2
+  ],
+  [
+   "compute_summary (routes.py:366)",
+   13,
+   0.8
+  ],
+  [
+   "compute_summary (routes.py:383)",
+   12,
+   0.7
+  ],
+  [
+   "compute_summary (routes.py:380)",
+   8,
+   0.5
+  ],
+  [
+   "summary_page (routes.py:330)",
+   6,
+   0.4
+  ],
+  [
+   "compute_summary (routes.py:365)",
+   5,
+   0.3
+  ],
+  [
+   "appointments_page (routes.py:133)",
+   5,
+   0.3
+  ],
+  [
+   "appointments_page (routes.py:111)",
+   5,
+   0.3
+  ]
+ ]
+}
