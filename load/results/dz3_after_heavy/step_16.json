@@ -1,0 +1,117 @@
+{
+  "scenario": "heavy",
+  "rate": 16,
+  "duration": "30s",
+  "reqs": 480,
+  "actual_rps": 15.996849094768292,
+  "iterations": 480,
+  "dropped_iterations": 0,
+  "med": 48.235871,
+  "p95": 66.83792019999999,
+  "p99": 77.21207446999999,
+  "max": 79.977698,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "race_success": 0,
+  "thresholds_ok": true,
+  "by_op": {
+    "summary": {
+      "count": 480,
+      "med": 48.235871,
+      "p95": 66.83792019999999,
+      "max": 79.977698
+    }
+  },
+  "t_start": 1797202724.4852772,
+  "t_end": 1797202755.5418105,
+  "idle_before": true,
+  "k6_error_lines": [],
+  "k6_error_lines_total": 0,
+  "pg_top": [
+    [
+      "480",
+      "12208.7",
+      "25.43",
+      "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+    ],
+    [
+      "480",
+      "3278.3",
+      "6.83",
+      "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+    ],
+    [
+      "481",
+      "3.2",
+      "0.01",
+      "SELECT pg_advisory_unlock_all()"
+    ],
+    [
+      "481",
+      "3.0",
+      "0.01",
+      "RESET ALL"
+    ],
+    [
+      "481",
+      "0.6",
+      "0.00",
+      "CLOSE ALL"
+    ],
+    [
+      "481",
+      "0.4",
+      "0.00",
+      "UNLISTEN *"
+    ],
+    [
+      "1",
+      "0.0",
+      "0.02",
+      "SELECT id, username, password_hash FROM users WHERE username = $1"
+    ]
+  ],
+  "cache": {
+    "hits": 0,
+    "misses": 0,
+    "invalidations": 0,
+    "errors": 0,
+    "enabled": true,
+    "keys_end": 0
+  },
+  "double_booked_slots": 0,
+  "log_5xx": 0,
+  "log_tracebacks": 0,
+  "log_errors_sample": [],
+  "res": {
+    "app_cpu": [
+      9.7,
+      12.6
+    ],
+    "db_cpu": [
+      63.2,
+      79.6
+    ],
+    "app_mem_mb": [
+      98.3,
+      99.9
+    ],
+    "db_mem_mb": [
+      975.6,
+      981.6
+    ],
+    "conn_all": [
+      18.8,
+      20
+    ],
+    "conn_active": [
+      0.5,
+      1
+    ],
+    "cache_cpu": [
+      4.1,
+      7.9
+    ]
+  }
+}

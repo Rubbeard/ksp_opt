@@ -1,0 +1,823 @@
+[
+  {
+    "scenario": "heavy",
+    "rate": 1,
+    "duration": "30s",
+    "reqs": 30,
+    "actual_rps": 0.9998986428076551,
+    "iterations": 30,
+    "dropped_iterations": 0,
+    "med": 50.544095,
+    "p95": 76.3926971,
+    "p99": 78.87760943,
+    "max": 79.671668,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 30,
+        "med": 50.544095,
+        "p95": 76.3926971,
+        "max": 79.671668
+      }
+    },
+    "t_start": 1797202494.899625,
+    "t_end": 1797202525.8110697,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "30",
+        "855.8",
+        "28.53",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "30",
+        "231.0",
+        "7.70",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "31",
+        "0.2",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "31",
+        "0.2",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "31",
+        "0.0",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "31",
+        "0.0",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.02",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        4.3,
+        7.0
+      ],
+      "db_cpu": [
+        17.2,
+        25.6
+      ],
+      "app_mem_mb": [
+        98.3,
+        98.8
+      ],
+      "db_mem_mb": [
+        979.3,
+        982.0
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.0,
+        0
+      ],
+      "cache_cpu": [
+        4.3,
+        6.5
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 2,
+    "duration": "30s",
+    "reqs": 61,
+    "actual_rps": 2.0295722154134146,
+    "iterations": 61,
+    "dropped_iterations": 0,
+    "med": 49.407431,
+    "p95": 67.601944,
+    "p99": 82.08135959999998,
+    "max": 88.456662,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 61,
+        "med": 49.407431,
+        "p95": 67.601944,
+        "max": 88.456662
+      }
+    },
+    "t_start": 1797202549.190794,
+    "t_end": 1797202580.3085632,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "61",
+        "1519.3",
+        "24.91",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "61",
+        "402.7",
+        "6.60",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "62",
+        "0.4",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "62",
+        "0.4",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "62",
+        "0.1",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "62",
+        "0.0",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        4.6,
+        9.1
+      ],
+      "db_cpu": [
+        19.2,
+        32.5
+      ],
+      "app_mem_mb": [
+        98.1,
+        98.6
+      ],
+      "db_mem_mb": [
+        979.0,
+        981.5
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.0,
+        0
+      ],
+      "cache_cpu": [
+        4.0,
+        8.3
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 4,
+    "duration": "30s",
+    "reqs": 120,
+    "actual_rps": 3.999682175655085,
+    "iterations": 120,
+    "dropped_iterations": 0,
+    "med": 59.0175385,
+    "p95": 76.2538497,
+    "p99": 87.72924504000001,
+    "max": 93.330847,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 120,
+        "med": 59.0175385,
+        "p95": 76.2538497,
+        "max": 93.330847
+      }
+    },
+    "t_start": 1797202623.7513351,
+    "t_end": 1797202654.5878215,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "120",
+        "3492.6",
+        "29.11",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "120",
+        "947.3",
+        "7.89",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "121",
+        "0.9",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "121",
+        "0.8",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "121",
+        "0.1",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "121",
+        "0.1",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        5.7,
+        7.0
+      ],
+      "db_cpu": [
+        27.4,
+        41.2
+      ],
+      "app_mem_mb": [
+        98.2,
+        98.9
+      ],
+      "db_mem_mb": [
+        979.0,
+        982.0
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ],
+      "cache_cpu": [
+        4.4,
+        7.0
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 8,
+    "duration": "30s",
+    "reqs": 240,
+    "actual_rps": 7.999571617073554,
+    "iterations": 240,
+    "dropped_iterations": 0,
+    "med": 47.302416,
+    "p95": 70.63590925,
+    "p99": 77.39685605999996,
+    "max": 87.254182,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 240,
+        "med": 47.302416,
+        "p95": 70.63590925,
+        "max": 87.254182
+      }
+    },
+    "t_start": 1797202673.9639428,
+    "t_end": 1797202704.8953083,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "240",
+        "6277.7",
+        "26.16",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "240",
+        "1662.2",
+        "6.93",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "241",
+        "1.7",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "241",
+        "1.6",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "241",
+        "0.3",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "241",
+        "0.2",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        6.7,
+        8.7
+      ],
+      "db_cpu": [
+        37.7,
+        59.3
+      ],
+      "app_mem_mb": [
+        98.2,
+        98.8
+      ],
+      "db_mem_mb": [
+        979.1,
+        981.6
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.1,
+        1
+      ],
+      "cache_cpu": [
+        4.1,
+        7.8
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 16,
+    "duration": "30s",
+    "reqs": 480,
+    "actual_rps": 15.996849094768292,
+    "iterations": 480,
+    "dropped_iterations": 0,
+    "med": 48.235871,
+    "p95": 66.83792019999999,
+    "p99": 77.21207446999999,
+    "max": 79.977698,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 480,
+        "med": 48.235871,
+        "p95": 66.83792019999999,
+        "max": 79.977698
+      }
+    },
+    "t_start": 1797202724.4852772,
+    "t_end": 1797202755.5418105,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "480",
+        "12208.7",
+        "25.43",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "480",
+        "3278.3",
+        "6.83",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "481",
+        "3.2",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "481",
+        "3.0",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "481",
+        "0.6",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "481",
+        "0.4",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.02",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        9.7,
+        12.6
+      ],
+      "db_cpu": [
+        63.2,
+        79.6
+      ],
+      "app_mem_mb": [
+        98.3,
+        99.9
+      ],
+      "db_mem_mb": [
+        975.6,
+        981.6
+      ],
+      "conn_all": [
+        18.8,
+        20
+      ],
+      "conn_active": [
+        0.5,
+        1
+      ],
+      "cache_cpu": [
+        4.1,
+        7.9
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 32,
+    "duration": "30s",
+    "reqs": 961,
+    "actual_rps": 31.95827469764773,
+    "iterations": 961,
+    "dropped_iterations": 0,
+    "med": 69.126639,
+    "p95": 85.853574,
+    "p99": 110.43083939999997,
+    "max": 130.261711,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 961,
+        "med": 69.126639,
+        "p95": 85.853574,
+        "max": 130.261711
+      }
+    },
+    "t_start": 1797202793.606743,
+    "t_end": 1797202824.5923789,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "961",
+        "34469.9",
+        "35.87",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "961",
+        "9226.5",
+        "9.60",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "962",
+        "9.1",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "962",
+        "7.3",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "962",
+        "1.6",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "962",
+        "0.8",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        18.5,
+        24.4
+      ],
+      "db_cpu": [
+        154.6,
+        199.8
+      ],
+      "app_mem_mb": [
+        98.2,
+        98.6
+      ],
+      "db_mem_mb": [
+        920.3,
+        922.7
+      ],
+      "conn_all": [
+        4.2,
+        5
+      ],
+      "conn_active": [
+        1.4,
+        2
+      ],
+      "cache_cpu": [
+        4.9,
+        6.6
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 64,
+    "duration": "30s",
+    "reqs": 1885,
+    "actual_rps": 57.802373746409735,
+    "iterations": 1885,
+    "dropped_iterations": 36,
+    "med": 831.452911,
+    "p95": 2703.7987572,
+    "p99": 2837.7302329599997,
+    "max": 4972.181254,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": false,
+    "by_op": {
+      "summary": {
+        "count": 1885,
+        "med": 831.452911,
+        "p95": 2703.7987572,
+        "max": 4972.181254
+      }
+    },
+    "t_start": 1797202861.614707,
+    "t_end": 1797202895.1332676,
+    "idle_before": true,
+    "k6_error_lines": [
+      "time=\"2026-12-13T23:01:34Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed\""
+    ],
+    "k6_error_lines_total": 1,
+    "pg_top": [
+      [
+        "1885",
+        "129959.6",
+        "68.94",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "1885",
+        "25271.1",
+        "13.41",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "1886",
+        "15.2",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "1886",
+        "11.6",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "1886",
+        "2.3",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "1886",
+        "1.4",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.02",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        30.3,
+        41.3
+      ],
+      "db_cpu": [
+        420.9,
+        538.1
+      ],
+      "app_mem_mb": [
+        98.3,
+        99.0
+      ],
+      "db_mem_mb": [
+        950.4,
+        954.2
+      ],
+      "conn_all": [
+        18.9,
+        20
+      ],
+      "conn_active": [
+        1.7,
+        6
+      ],
+      "cache_cpu": [
+        5.0,
+        6.4
+      ]
+    }
+  }
+]

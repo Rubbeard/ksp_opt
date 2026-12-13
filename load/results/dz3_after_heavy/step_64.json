@@ -1,0 +1,119 @@
+{
+  "scenario": "heavy",
+  "rate": 64,
+  "duration": "30s",
+  "reqs": 1885,
+  "actual_rps": 57.802373746409735,
+  "iterations": 1885,
+  "dropped_iterations": 36,
+  "med": 831.452911,
+  "p95": 2703.7987572,
+  "p99": 2837.7302329599997,
+  "max": 4972.181254,
+  "error_rate": 0,
+  "unexpected": 0,
+  "rule_rejects": 0,
+  "race_success": 0,
+  "thresholds_ok": false,
+  "by_op": {
+    "summary": {
+      "count": 1885,
+      "med": 831.452911,
+      "p95": 2703.7987572,
+      "max": 4972.181254
+    }
+  },
+  "t_start": 1797202861.614707,
+  "t_end": 1797202895.1332676,
+  "idle_before": true,
+  "k6_error_lines": [
+    "time=\"2026-12-13T23:01:34Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed\""
+  ],
+  "k6_error_lines_total": 1,
+  "pg_top": [
+    [
+      "1885",
+      "129959.6",
+      "68.94",
+      "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+    ],
+    [
+      "1885",
+      "25271.1",
+      "13.41",
+      "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+    ],
+    [
+      "1886",
+      "15.2",
+      "0.01",
+      "SELECT pg_advisory_unlock_all()"
+    ],
+    [
+      "1886",
+      "11.6",
+      "0.01",
+      "RESET ALL"
+    ],
+    [
+      "1886",
+      "2.3",
+      "0.00",
+      "CLOSE ALL"
+    ],
+    [
+      "1886",
+      "1.4",
+      "0.00",
+      "UNLISTEN *"
+    ],
+    [
+      "1",
+      "0.0",
+      "0.02",
+      "SELECT id, username, password_hash FROM users WHERE username = $1"
+    ]
+  ],
+  "cache": {
+    "hits": 0,
+    "misses": 0,
+    "invalidations": 0,
+    "errors": 0,
+    "enabled": true,
+    "keys_end": 0
+  },
+  "double_booked_slots": 0,
+  "log_5xx": 0,
+  "log_tracebacks": 0,
+  "log_errors_sample": [],
+  "res": {
+    "app_cpu": [
+      30.3,
+      41.3
+    ],
+    "db_cpu": [
+      420.9,
+      538.1
+    ],
+    "app_mem_mb": [
+      98.3,
+      99.0
+    ],
+    "db_mem_mb": [
+      950.4,
+      954.2
+    ],
+    "conn_all": [
+      18.9,
+      20
+    ],
+    "conn_active": [
+      1.7,
+      6
+    ],
+    "cache_cpu": [
+      5.0,
+      6.4
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "scenario": "heavy",
+    "rate": 64,
+    "duration": "30s",
+    "reqs": 1854,
+    "actual_rps": 56.221842022194124,
+    "iterations": 1854,
+    "dropped_iterations": 67,
+    "med": 1925.302253,
+    "p95": 3250.484452,
+    "p99": 3573.1794492700046,
+    "max": 6202.33298,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": false,
+    "by_op": {
+      "summary": {
+        "count": 1854,
+        "med": 1925.302253,
+        "p95": 3250.484452,
+        "max": 6202.33298
+      }
+    },
+    "t_start": 1797203108.2210236,
+    "t_end": 1797203142.0573044,
+    "idle_before": true,
+    "k6_error_lines": [
+      "time=\"2026-12-13T23:05:41Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed\""
+    ],
+    "k6_error_lines_total": 1,
+    "pg_top": [
+      [
+        "1854",
+        "137239.5",
+        "74.02",
+        "SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, "
+      ],
+      [
+        "1854",
+        "24465.7",
+        "13.20",
+        "SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist"
+      ],
+      [
+        "1855",
+        "14.2",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "1855",
+        "11.4",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "1855",
+        "2.2",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "1855",
+        "1.2",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.02",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "invalidations": 0,
+      "errors": 0,
+      "enabled": true,
+      "keys_end": 0
+    },
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        27.7,
+        38.7
+      ],
+      "db_cpu": [
+        406.4,
+        533.8
+      ],
+      "app_mem_mb": [
+        114.0,
+        116.3
+      ],
+      "db_mem_mb": [
+        978.1,
+        980.4
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        3.0,
+        20
+      ],
+      "cache_cpu": [
+        4.5,
+        6.1
+      ],
+      "vm_cpu": [
+        542.4,
+        672.8
+      ]
+    }
+  }
+]

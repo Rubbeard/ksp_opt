@@ -1,0 +1,12 @@
+﻿{
+ "url": "/summary",
+ "code": 200,
+ "bytes": 11677,
+ "sha256": "e8e382b10b281bb59c0dfaed653522030c7c2835a6679e1e328adf81e37d209d",
+ "sql_calls": 7,
+ "logged_call_ms": 235.9,
+ "repeats": 20,
+ "med_ms": 256.7,
+ "p95_ms": 278.9,
+ "max_ms": 287.3
+}

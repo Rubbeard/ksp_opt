@@ -1,0 +1,8 @@
+﻿[128] наполнение базы...
+[128] k6 mixed 30s (простой достигнут: True)
+py-spy> Sampling process 100 times a second for 20 seconds. Press Control-C to exit.
+
+py-spy> Wrote raw flamegraph data to '/app/load/results/dz3_after_mixed_diag/profile_128.txt'. Samples: 1464 Errors: 0
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG
+
+[128] факт 66.29/с  med 11188.9  p95 17247.2  max 36044.1  err 0.00%  dropped 893  порог НЕТ  ресурсы {'app_cpu': (63.9, 97.2), 'db_cpu': (128.0, 207.2), 'app_mem_mb': (112.1, 138.5), 'db_mem_mb': (976.3, 989.2), 'conn_all': (20.0, 20), 'conn_active': (0.7, 4), 'cache_cpu': (5.7, 6.7), 'vm_cpu': (324.9, 458.8)}  двойных 0  5xx в журнале 0

@@ -1,0 +1,32 @@
+﻿============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/test_api.py::test_unauthorized_api_returns_401 PASSED              [  7%]
+tests/test_api.py::test_unauthorized_html_redirects_to_login PASSED      [ 14%]
+tests/test_api.py::test_api_invalid_booking_validation_422 PASSED        [ 21%]
+tests/test_api.py::test_appointments_list_contract_with_auth PASSED      [ 28%]
+tests/test_api.py::test_appointment_detail_contract_with_auth PASSED     [ 35%]
+tests/test_cache.py::test_slot_disappears_after_booking_and_returns_after_cancel PASSED [ 42%]
+tests/test_cache.py::test_other_day_and_specialist_have_own_grid PASSED  [ 50%]
+tests/test_cache.py::test_two_concurrent_bookings_of_one_slot PASSED     [ 57%]
+tests/test_cache.py::test_summary_in_sql_matches_old_python_count PASSED [ 64%]
+tests/test_rules.py::test_slots_filter_matches_service_duration PASSED   [ 71%]
+tests/test_rules.py::test_booking_creates_appointment_and_marks_slot_busy PASSED [ 78%]
+tests/test_rules.py::test_booking_conflict_rejected PASSED               [ 85%]
+tests/test_rules.py::test_cancellation_releases_slot PASSED              [ 92%]
+tests/test_rules.py::test_summary_calculation_logic PASSED               [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 14 passed, 1 warning in 3.58s =========================

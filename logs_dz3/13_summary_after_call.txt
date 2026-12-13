@@ -1,0 +1,28 @@
+﻿== журнал SQL PostgreSQL за один вызов /api/summary
+2026-12-13 22:39:01.955 UTC [22790] LOG:  duration: 0.145 ms  bind __asyncpg_stmt_e__: 
+2026-12-13 22:39:01.994 UTC [22790] LOG:  duration: 38.303 ms  execute __asyncpg_stmt_e__: 
+2026-12-13 22:39:01.995 UTC [22790] LOG:  duration: 0.083 ms  bind __asyncpg_stmt_f__: 
+2026-12-13 22:39:02.005 UTC [22790] LOG:  duration: 9.645 ms  execute __asyncpg_stmt_f__: 
+2026-12-13 22:39:02.007 UTC [22790] LOG:  duration: 0.195 ms  statement: SELECT pg_advisory_unlock_all();
+== pg_stat_statements за тот же вызов (calls | rows | total ms | query)
+1 | 1 | 38.29 | SELECT a.*, s.* FROM (SELECT count(*) AS total_appointments, count(*) FILTER (WHERE status = 'active') AS active_count, count(*) FILTER (WHERE status = 'completed') AS completed_count, count(*) FILTER (WHERE status = 'cancelled') AS cancelled_count FROM appointments) a CROSS JOIN (SELECT count(*) AS total_slots, count(*) FILTER (WHERE NOT is_available) AS busy_slots FROM slots) s
+1 | 20 | 9.64 | SELECT sp.id, sp.full_name, sp.specialization, (SELECT count(*) FROM slots s WHERE s.specialist_id = sp.id) AS total_slots, (SELECT count(*) FROM appointments a WHERE a.specialist_id = sp.id AND a.status IN ('active', 'completed')) AS apps FROM (SELECT id, full_name, specialization FROM specialists LIMIT 20) sp
+1 | 0 | 6.85 | ALTER SYSTEM RESET log_min_duration_statement
+1 | 1 | 0.07 | SELECT pg_reload_conf()
+1 | 1 | 0.01 | SELECT pg_advisory_unlock_all()
+1 | 0 | 0.01 | RESET ALL
+1 | 0 | 0.00 | CLOSE ALL
+1 | 0 | 0.00 | UNLISTEN *
+== итог
+{
+ "url": "/api/summary",
+ "code": 200,
+ "bytes": 1943,
+ "sha256": "139c12598c0444108a723999b0ee115c51f4d9388569e028f7b748b41ee2a82b",
+ "sql_calls": 2,
+ "logged_call_ms": 55.6,
+ "repeats": 20,
+ "med_ms": 51.6,
+ "p95_ms": 58.9,
+ "max_ms": 74.7
+}

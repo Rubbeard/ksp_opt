@@ -1,0 +1,334 @@
+{
+ "samples": 1464,
+ "total": [
+  [
+   "process 1:\"/usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1\"",
+   1464,
+   100.0
+  ],
+  [
+   "Command.__call__ (click/core.py)",
+   1463,
+   99.9
+  ],
+  [
+   "run (uvicorn/main.py)",
+   1463,
+   99.9
+  ],
+  [
+   "<module> (uvicorn)",
+   1463,
+   99.9
+  ],
+  [
+   "asyncio_run (uvicorn/_compat.py)",
+   1463,
+   99.9
+  ],
+  [
+   "main (uvicorn/main.py)",
+   1463,
+   99.9
+  ],
+  [
+   "Command.invoke (click/core.py)",
+   1463,
+   99.9
+  ],
+  [
+   "Command.main (click/core.py)",
+   1463,
+   99.9
+  ],
+  [
+   "Context.invoke (click/core.py)",
+   1463,
+   99.9
+  ],
+  [
+   "Server.run (uvicorn/server.py)",
+   1463,
+   99.9
+  ],
+  [
+   "Runner.run (asyncio/runners.py)",
+   1463,
+   99.9
+  ],
+  [
+   "TaskHandle._run_coro (anyio/_core/_tasks.py)",
+   1050,
+   71.7
+  ],
+  [
+   "BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro (starlette/middleware/base.py)",
+   1047,
+   71.5
+  ],
+  [
+   "ExceptionMiddleware.__call__ (starlette/middleware/exceptions.py)",
+   1044,
+   71.3
+  ],
+  [
+   "wrap_app_handling_exceptions.<locals>.wrapped_app (starlette/_exception_handler.py)",
+   1039,
+   71.0
+  ],
+  [
+   "AsyncExitStackMiddleware.__call__ (fastapi/middleware/asyncexitstack.py)",
+   1037,
+   70.8
+  ],
+  [
+   "Router.__call__ (starlette/routing.py)",
+   1030,
+   70.4
+  ],
+  [
+   "APIRouter.app (fastapi/routing.py)",
+   1030,
+   70.4
+  ],
+  [
+   "_IncludedRouter.handle (fastapi/routing.py)",
+   1006,
+   68.7
+  ],
+  [
+   "APIRouter.handle (fastapi/routing.py)",
+   1005,
+   68.6
+  ],
+  [
+   "_IncludedRouter._handle_selected (fastapi/routing.py)",
+   1002,
+   68.4
+  ],
+  [
+   "APIRoute.handle (fastapi/routing.py)",
+   989,
+   67.6
+  ],
+  [
+   "request_response.<locals>.app (fastapi/routing.py)",
+   988,
+   67.5
+  ],
+  [
+   "request_response.<locals>.app.<locals>.app (fastapi/routing.py)",
+   981,
+   67.0
+  ],
+  [
+   "get_request_handler.<locals>.app (fastapi/routing.py)",
+   938,
+   64.1
+  ]
+ ],
+ "self": [
+  [
+   "Environment.getattr (jinja2/environment.py)",
+   196,
+   13.4
+  ],
+  [
+   "Runner.run (asyncio/runners.py)",
+   119,
+   8.1
+  ],
+  [
+   "getmtime (<frozen genericpath>)",
+   102,
+   7.0
+  ],
+  [
+   "Connection._do_execute (asyncpg/connection.py)",
+   73,
+   5.0
+  ],
+  [
+   "Context.call (jinja2/runtime.py)",
+   34,
+   2.3
+  ],
+  [
+   "jsonable_encoder (fastapi/encoders.py)",
+   32,
+   2.2
+  ],
+  [
+   "Connection.execute (asyncpg/connection.py)",
+   31,
+   2.1
+  ],
+  [
+   "Markup.__new__ (markupsafe/__init__.py)",
+   29,
+   2.0
+  ],
+  [
+   "available_slots_grid (routes.py)",
+   28,
+   1.9
+  ],
+  [
+   "RequestResponseCycle.send (uvicorn/protocols/http/httptools_impl.py)",
+   28,
+   1.9
+  ],
+  [
+   "JSONEncoder.iterencode (json/encoder.py)",
+   27,
+   1.8
+  ],
+  [
+   "TaskGroup._spawn (anyio/_backends/_asyncio.py)",
+   26,
+   1.8
+  ],
+  [
+   "is_dataclass (dataclasses.py)",
+   25,
+   1.7
+  ],
+  [
+   "escape (markupsafe/__init__.py)",
+   23,
+   1.6
+  ],
+  [
+   "StreamWriter.writelines (asyncio/streams.py)",
+   20,
+   1.4
+  ],
+  [
+   "Template.render (jinja2/environment.py)",
+   19,
+   1.3
+  ],
+  [
+   "solve_dependencies (fastapi/dependencies/utils.py)",
+   18,
+   1.2
+  ],
+  [
+   "block_content (appointments_list.html)",
+   17,
+   1.2
+  ],
+  [
+   "current_async_library (anyio/_core/_eventloop.py)",
+   16,
+   1.1
+  ],
+  [
+   "root (appointments_list.html)",
+   13,
+   0.9
+  ],
+  [
+   "request_response.<locals>.app.<locals>.app (fastapi/routing.py)",
+   12,
+   0.8
+  ],
+  [
+   "StreamHandler.emit (logging/__init__.py)",
+   10,
+   0.7
+  ],
+  [
+   "_EffectiveRouteContext.matches (fastapi/routing.py)",
+   10,
+   0.7
+  ],
+  [
+   "BaseHTTPMiddleware.__call__ (starlette/middleware/base.py)",
+   10,
+   0.7
+  ],
+  [
+   "APIRouter.app (fastapi/routing.py)",
+   9,
+   0.6
+  ]
+ ],
+ "lines": [
+  [
+   "appointments_page (routes.py:148)",
+   401,
+   27.4
+  ],
+  [
+   "appointment_detail_page (routes.py:234)",
+   50,
+   3.4
+  ],
+  [
+   "book_slot_internal (routes.py:632)",
+   28,
+   1.9
+  ],
+  [
+   "available_slots_grid (routes.py:482)",
+   28,
+   1.9
+  ],
+  [
+   "available_slots_grid (routes.py:535)",
+   28,
+   1.9
+  ],
+  [
+   "available_slots_grid (routes.py:516)",
+   18,
+   1.2
+  ],
+  [
+   "appointments_page (routes.py:127)",
+   13,
+   0.9
+  ],
+  [
+   "appointments_page (routes.py:144)",
+   12,
+   0.8
+  ],
+  [
+   "appointments_page (routes.py:124)",
+   10,
+   0.7
+  ],
+  [
+   "book_slot_internal (routes.py:597)",
+   10,
+   0.7
+  ],
+  [
+   "appointment_detail_page (routes.py:232)",
+   9,
+   0.6
+  ],
+  [
+   "appointment_detail_page (routes.py:231)",
+   8,
+   0.5
+  ],
+  [
+   "book_slot_internal (routes.py:612)",
+   8,
+   0.5
+  ],
+  [
+   "summary_page (routes.py:344)",
+   7,
+   0.5
+  ],
+  [
+   "book_slot_internal (routes.py:599)",
+   7,
+   0.5
+  ]
+ ]
+}

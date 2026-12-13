@@ -1,0 +1,57 @@
+﻿== after_totals
+QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=6894.82..6894.85 rows=1 width=48) (actual time=75.202..78.584 rows=1 loops=1)
+   Buffers: shared hit=2480
+   ->  Aggregate  (cost=2538.00..2538.01 rows=1 width=32) (actual time=29.045..29.047 rows=1 loops=1)
+         Buffers: shared hit=888
+         ->  Seq Scan on appointments  (cost=0.00..1488.00 rows=60000 width=7) (actual time=0.010..9.903 rows=60000 loops=1)
+               Buffers: shared hit=888
+   ->  Finalize Aggregate  (cost=4356.82..4356.83 rows=1 width=16) (actual time=46.147..49.525 rows=1 loops=1)
+         Buffers: shared hit=1592
+         ->  Gather  (cost=4356.71..4356.82 rows=1 width=16) (actual time=45.889..49.504 rows=2 loops=1)
+               Workers Planned: 1
+               Workers Launched: 1
+               Buffers: shared hit=1592
+               ->  Partial Aggregate  (cost=3356.71..3356.72 rows=1 width=16) (actual time=42.439..42.441 rows=1 loops=2)
+                     Buffers: shared hit=1592
+                     ->  Parallel Seq Scan on slots  (cost=0.00..2768.47 rows=117647 width=1) (actual time=0.015..22.496 rows=100000 loops=2)
+                           Buffers: shared hit=1592
+ Planning:
+   Buffers: shared hit=126
+ Planning Time: 0.777 ms
+ Execution Time: 78.763 ms
+(20 rows)
+== after_specialists
+QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on sp  (cost=0.00..13066.14 rows=20 width=89) (actual time=1.328..17.406 rows=20 loops=1)
+   Buffers: shared hit=5175
+   ->  Limit  (cost=0.00..0.50 rows=20 width=73) (actual time=0.014..0.768 rows=20 loops=1)
+         Buffers: shared hit=1
+         ->  Seq Scan on specialists  (cost=0.00..5.00 rows=200 width=73) (actual time=0.012..0.733 rows=20 loops=1)
+               Buffers: shared hit=1
+   SubPlan 1
+     ->  Aggregate  (cost=28.30..28.31 rows=1 width=8) (actual time=0.244..0.244 rows=1 loops=20)
+           Buffers: shared hit=41
+           ->  Index Only Scan using idx_slots_specialist_id on slots s  (cost=0.29..25.80 rows=1000 width=0) (actual time=0.026..0.148 rows=1000 loops=20)
+                 Index Cond: (specialist_id = sp.id)
+                 Heap Fetches: 0
+                 Buffers: shared hit=41
+   SubPlan 2
+     ->  Aggregate  (cost=624.97..624.98 rows=1 width=8) (actual time=0.577..0.578 rows=1 loops=20)
+           Buffers: shared hit=5133
+           ->  Bitmap Heap Scan on appointments a  (cost=6.60..624.33 rows=256 width=0) (actual time=0.163..0.539 rows=252 loops=20)
+                 Recheck Cond: (specialist_id = sp.id)
+                 Filter: ((status)::text = ANY ('{active,completed}'::text[]))
+                 Rows Removed by Filter: 47
+                 Heap Blocks: exact=5093
+                 Buffers: shared hit=5133
+                 ->  Bitmap Index Scan on idx_appointments_specialist_id  (cost=0.00..6.54 rows=300 width=0) (actual time=0.042..0.042 rows=299 loops=20)
+                       Index Cond: (specialist_id = sp.id)
+                       Buffers: shared hit=40
+ Planning:
+   Buffers: shared hit=221
+ Planning Time: 1.048 ms
+ Execution Time: 19.499 ms
+(29 rows)

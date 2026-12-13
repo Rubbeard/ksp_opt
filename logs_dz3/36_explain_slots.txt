@@ -1,0 +1,31 @@
+﻿== slots_grid
+QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=4385.36..4396.86 rows=100 width=125) (actual time=18.931..22.450 rows=100 loops=1)
+   Buffers: shared hit=1681
+   ->  Gather Merge  (cost=4385.36..4435.62 rows=437 width=125) (actual time=18.928..22.426 rows=100 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=1681
+         ->  Sort  (cost=3385.35..3386.45 rows=437 width=125) (actual time=15.215..15.240 rows=98 loops=2)
+               Sort Key: s.start_time
+               Sort Method: top-N heapsort  Memory: 49kB
+               Buffers: shared hit=1681
+               Worker 0:  Sort Method: top-N heapsort  Memory: 51kB
+               ->  Hash Join  (cost=7.50..3368.65 rows=437 width=125) (actual time=0.269..14.495 rows=1068 loops=2)
+                     Hash Cond: (s.specialist_id = sp.id)
+                     Buffers: shared hit=1645
+                     ->  Parallel Seq Scan on slots s  (cost=0.00..3356.71 rows=437 width=24) (actual time=0.039..13.401 rows=1068 loops=2)
+                           Filter: (is_available AND (date(start_time) = '2026-10-15'::date))
+                           Rows Removed by Filter: 98932
+                           Buffers: shared hit=1592
+                     ->  Hash  (cost=5.00..5.00 rows=200 width=73) (actual time=0.148..0.149 rows=200 loops=2)
+                           Buckets: 1024  Batches: 1  Memory Usage: 29kB
+                           Buffers: shared hit=6
+                           ->  Seq Scan on specialists sp  (cost=0.00..5.00 rows=200 width=73) (actual time=0.017..0.051 rows=200 loops=2)
+                                 Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=243
+ Planning Time: 1.265 ms
+ Execution Time: 22.582 ms
+(27 rows)

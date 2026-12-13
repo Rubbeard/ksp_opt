@@ -1,0 +1,12 @@
+﻿{
+ "url": "/api/appointments?page=1",
+ "code": 200,
+ "bytes": 9188,
+ "sha256": "59636186771872d9b32b90f497b12475829362c680de4c037885dd0dba801694",
+ "sql_calls": 2,
+ "logged_call_ms": 8.4,
+ "repeats": 20,
+ "med_ms": 8.1,
+ "p95_ms": 8.5,
+ "max_ms": 8.7
+}

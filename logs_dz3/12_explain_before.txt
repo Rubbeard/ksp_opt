@@ -1,0 +1,20 @@
+﻿== before_appointments
+QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Seq Scan on appointments  (cost=0.00..1474.00 rows=60000 width=15) (actual time=0.011..11.530 rows=60000 loops=1)
+   Buffers: shared hit=874
+ Planning:
+   Buffers: shared hit=94
+ Planning Time: 0.363 ms
+ Execution Time: 15.883 ms
+(6 rows)
+== before_slots
+QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Seq Scan on slots  (cost=0.00..3646.00 rows=200000 width=9) (actual time=0.016..34.482 rows=200000 loops=1)
+   Buffers: shared hit=1646
+ Planning:
+   Buffers: shared hit=70
+ Planning Time: 0.367 ms
+ Execution Time: 49.469 ms
+(6 rows)

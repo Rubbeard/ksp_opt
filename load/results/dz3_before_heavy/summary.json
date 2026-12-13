@@ -1,0 +1,602 @@
+[
+  {
+    "scenario": "heavy",
+    "rate": 1,
+    "duration": "30s",
+    "reqs": 30,
+    "actual_rps": 0.9998170566410631,
+    "iterations": 30,
+    "dropped_iterations": 0,
+    "med": 324.013781,
+    "p95": 370.52682195,
+    "p99": 379.33235761,
+    "max": 382.303811,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 30,
+        "med": 324.013781,
+        "p95": 370.52682195,
+        "max": 382.303811
+      }
+    },
+    "t_start": 1797200738.2356436,
+    "t_end": 1797200769.1200957,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "30",
+        "2119.3",
+        "70.64",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "30",
+        "747.3",
+        "24.91",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "30",
+        "1.0",
+        "0.03",
+        "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+      ],
+      [
+        "31",
+        "0.3",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "31",
+        "0.2",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "31",
+        "0.0",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "31",
+        "0.0",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        33.1,
+        44.3
+      ],
+      "db_cpu": [
+        26.9,
+        39.8
+      ],
+      "app_mem_mb": [
+        127.3,
+        129.5
+      ],
+      "db_mem_mb": [
+        405.2,
+        406.6
+      ],
+      "conn_all": [
+        2.0,
+        2
+      ],
+      "conn_active": [
+        0.0,
+        1
+      ],
+      "cache_cpu": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 2,
+    "duration": "30s",
+    "reqs": 60,
+    "actual_rps": 1.9997729804385327,
+    "iterations": 60,
+    "dropped_iterations": 0,
+    "med": 252.25192249999998,
+    "p95": 273.99417155000003,
+    "p99": 276.22016048,
+    "max": 278.600119,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": true,
+    "by_op": {
+      "summary": {
+        "count": 60,
+        "med": 252.25192249999998,
+        "p95": 273.99417155000003,
+        "max": 278.600119
+      }
+    },
+    "t_start": 1797200802.3080018,
+    "t_end": 1797200833.154196,
+    "idle_before": true,
+    "k6_error_lines": [],
+    "k6_error_lines_total": 0,
+    "pg_top": [
+      [
+        "60",
+        "3191.2",
+        "53.19",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "60",
+        "1186.3",
+        "19.77",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "60",
+        "1.8",
+        "0.03",
+        "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+      ],
+      [
+        "61",
+        "0.5",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "61",
+        "0.4",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "61",
+        "0.1",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "61",
+        "0.0",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        48.9,
+        58.4
+      ],
+      "db_cpu": [
+        29.0,
+        37.8
+      ],
+      "app_mem_mb": [
+        127.0,
+        127.8
+      ],
+      "db_mem_mb": [
+        473.1,
+        473.6
+      ],
+      "conn_all": [
+        2.0,
+        2
+      ],
+      "conn_active": [
+        0.6,
+        1
+      ],
+      "cache_cpu": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 4,
+    "duration": "30s",
+    "reqs": 104,
+    "actual_rps": 2.9623541197732517,
+    "iterations": 104,
+    "dropped_iterations": 16,
+    "med": 4163.8361270000005,
+    "p95": 9925.069229799998,
+    "p99": 11006.16476048,
+    "max": 11269.032193,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": false,
+    "by_op": {
+      "summary": {
+        "count": 104,
+        "med": 4163.8361270000005,
+        "p95": 9925.069229799998,
+        "max": 11269.032193
+      }
+    },
+    "t_start": 1797200882.6381443,
+    "t_end": 1797200918.5899725,
+    "idle_before": true,
+    "k6_error_lines": [
+      "time=\"2026-12-13T22:28:38Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed\""
+    ],
+    "k6_error_lines_total": 1,
+    "pg_top": [
+      [
+        "104",
+        "14085.9",
+        "135.44",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "104",
+        "2744.2",
+        "26.39",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "104",
+        "3.9",
+        "0.04",
+        "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+      ],
+      [
+        "105",
+        "1.2",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "105",
+        "1.1",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "105",
+        "0.1",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "105",
+        "0.1",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        94.9,
+        109.1
+      ],
+      "db_cpu": [
+        48.1,
+        84.2
+      ],
+      "app_mem_mb": [
+        223.4,
+        395.5
+      ],
+      "db_mem_mb": [
+        562.8,
+        581.7
+      ],
+      "conn_all": [
+        13.1,
+        20
+      ],
+      "conn_active": [
+        0.9,
+        5
+      ],
+      "cache_cpu": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 8,
+    "duration": "30s",
+    "reqs": 163,
+    "actual_rps": 2.7608229847519117,
+    "iterations": 163,
+    "dropped_iterations": 78,
+    "med": 16747.236335,
+    "p95": 33285.343206900005,
+    "p99": 34906.99220476,
+    "max": 35312.498224,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": false,
+    "by_op": {
+      "summary": {
+        "count": 163,
+        "med": 16747.236335,
+        "p95": 33285.343206900005,
+        "max": 35312.498224
+      }
+    },
+    "t_start": 1797200952.6760898,
+    "t_end": 1797201012.6054552,
+    "idle_before": true,
+    "k6_error_lines": [
+      "time=\"2026-12-13T22:30:12Z\" level=error msg=\"thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed\""
+    ],
+    "k6_error_lines_total": 1,
+    "pg_top": [
+      [
+        "163",
+        "34515.4",
+        "211.75",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "163",
+        "6984.5",
+        "42.85",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "163",
+        "7.0",
+        "0.04",
+        "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+      ],
+      [
+        "164",
+        "4.0",
+        "0.02",
+        "RESET ALL"
+      ],
+      [
+        "164",
+        "1.3",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "164",
+        "0.2",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "164",
+        "0.1",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.02",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        99.8,
+        121.4
+      ],
+      "db_cpu": [
+        54.8,
+        246.9
+      ],
+      "app_mem_mb": [
+        434.6,
+        778.7
+      ],
+      "db_mem_mb": [
+        668.6,
+        702.2
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.5,
+        11
+      ],
+      "cache_cpu": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "scenario": "heavy",
+    "rate": 16,
+    "duration": "30s",
+    "reqs": 167,
+    "actual_rps": 2.783240026974148,
+    "iterations": 167,
+    "dropped_iterations": 181,
+    "med": 15873.516169,
+    "p95": 50985.2265556,
+    "p99": 52504.42251886,
+    "max": 52714.504435,
+    "error_rate": 0,
+    "unexpected": 0,
+    "rule_rejects": 0,
+    "race_success": 0,
+    "thresholds_ok": false,
+    "by_op": {
+      "summary": {
+        "count": 167,
+        "med": 15873.516169,
+        "p95": 50985.2265556,
+        "max": 52714.504435
+      }
+    },
+    "t_start": 1797201037.9395752,
+    "t_end": 1797201098.8191218,
+    "idle_before": true,
+    "k6_error_lines": [
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console",
+      "time=\"2026-12-13T22:31:38Z\" level=error msg=\"konstantin_simonov summary -> 0 request timeout\" source=console"
+    ],
+    "k6_error_lines_total": 34,
+    "pg_top": [
+      [
+        "173",
+        "36533.2",
+        "211.17",
+        "SELECT id, specialist_id, is_available FROM slots"
+      ],
+      [
+        "187",
+        "7258.0",
+        "38.81",
+        "SELECT id, specialist_id, status FROM appointments"
+      ],
+      [
+        "167",
+        "7.1",
+        "0.04",
+        "SELECT id, full_name, specialization FROM specialists LIMIT $1"
+      ],
+      [
+        "168",
+        "2.2",
+        "0.01",
+        "RESET ALL"
+      ],
+      [
+        "168",
+        "1.4",
+        "0.01",
+        "SELECT pg_advisory_unlock_all()"
+      ],
+      [
+        "168",
+        "0.2",
+        "0.00",
+        "CLOSE ALL"
+      ],
+      [
+        "168",
+        "0.1",
+        "0.00",
+        "UNLISTEN *"
+      ],
+      [
+        "1",
+        "0.0",
+        "0.01",
+        "SELECT id, username, password_hash FROM users WHERE username = $1"
+      ]
+    ],
+    "double_booked_slots": 0,
+    "log_5xx": 0,
+    "log_tracebacks": 0,
+    "log_errors_sample": [],
+    "res": {
+      "app_cpu": [
+        100.0,
+        111.7
+      ],
+      "db_cpu": [
+        55.0,
+        164.8
+      ],
+      "app_mem_mb": [
+        394.3,
+        779.2
+      ],
+      "db_mem_mb": [
+        731.6,
+        770.3
+      ],
+      "conn_all": [
+        20.0,
+        20
+      ],
+      "conn_active": [
+        0.6,
+        12
+      ],
+      "cache_cpu": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

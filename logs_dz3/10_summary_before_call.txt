@@ -1,0 +1,31 @@
+﻿== журнал SQL PostgreSQL за один вызов /api/summary
+2026-12-13 22:34:03.398 UTC [15664] LOG:  duration: 0.047 ms  bind __asyncpg_stmt_238__: SELECT id, specialist_id, status FROM appointments
+2026-12-13 22:34:03.426 UTC [15664] LOG:  duration: 28.667 ms  execute __asyncpg_stmt_238__: SELECT id, specialist_id, status FROM appointments
+2026-12-13 22:34:03.445 UTC [15664] LOG:  duration: 0.052 ms  bind __asyncpg_stmt_239__: SELECT id, specialist_id, is_available FROM slots
+2026-12-13 22:34:03.521 UTC [15664] LOG:  duration: 75.315 ms  execute __asyncpg_stmt_239__: SELECT id, specialist_id, is_available FROM slots
+2026-12-13 22:34:03.695 UTC [15664] LOG:  duration: 0.058 ms  bind __asyncpg_stmt_23a__: SELECT id, full_name, specialization FROM specialists LIMIT 20
+2026-12-13 22:34:03.695 UTC [15664] LOG:  duration: 0.045 ms  execute __asyncpg_stmt_23a__: SELECT id, full_name, specialization FROM specialists LIMIT 20
+2026-12-13 22:34:03.715 UTC [15664] LOG:  duration: 0.231 ms  statement: SELECT pg_advisory_unlock_all();
+== pg_stat_statements за тот же вызов (calls | rows | total ms | query)
+1 | 200000 | 75.30 | SELECT id, specialist_id, is_available FROM slots
+1 | 60000 | 28.65 | SELECT id, specialist_id, status FROM appointments
+1 | 0 | 7.48 | ALTER SYSTEM RESET log_min_duration_statement
+1 | 1 | 0.08 | SELECT pg_reload_conf()
+1 | 20 | 0.04 | SELECT id, full_name, specialization FROM specialists LIMIT 20
+1 | 1 | 0.01 | SELECT pg_advisory_unlock_all()
+1 | 0 | 0.01 | RESET ALL
+1 | 0 | 0.00 | CLOSE ALL
+1 | 0 | 0.00 | UNLISTEN *
+== итог
+{
+ "url": "/api/summary",
+ "code": 200,
+ "bytes": 1943,
+ "sha256": "139c12598c0444108a723999b0ee115c51f4d9388569e028f7b748b41ee2a82b",
+ "sql_calls": 3,
+ "logged_call_ms": 320.1,
+ "repeats": 20,
+ "med_ms": 346.9,
+ "p95_ms": 386.8,
+ "max_ms": 387.7
+}
