@@ -151,3 +151,46 @@ python load/flame.py load/results/heavy/profile_4.txt --png figures_dz2/flame.pn
 ```bash
 UVICORN_WORKERS=4 docker compose up -d api
 ```
+---
+
+## Оптимизация (ДЗ 3)
+
+Что изменено по сравнению с версией ДЗ 2:
+
+| Где | Что сделано |
+| :--- | :--- |
+| `compute_summary` (`GET /summary`, `GET /api/summary`) | подсчёт перенесён в PostgreSQL: `count(*) FILTER (...)` и подзапросы по специалистам вместо выгрузки 60 000 записей и 200 000 слотов в приложение |
+| журнал записей (`GET /appointments`, `GET /api/appointments`) | специалист, услуга и слот берутся одним запросом с `LEFT JOIN` вместо трёх запросов на каждую строку |
+| поиск слотов (`GET /slots/available`, страница `/book`) | сетка свободных слотов кешируется в Redis (`app/cache.py`), сбрасывается после записи на приём и отмены |
+
+Ключ кеша: `konstantin_simonov:slots:d=<дата>:v=<версия>:svc=<услуга>:spec=<специалист|all>`, срок жизни `CACHE_TTL` (300 с).
+После успешной записи или отмены увеличивается версия даты слота (и версия `all`), старые ключи даты удаляются.
+
+| Переменная | Назначение | По умолчанию |
+| :--- | :--- | :--- |
+| `SLOTS_CACHE` | `1` — кеш включён, `0` — сервис читает сетку из базы, как в ДЗ 2 | `1` |
+| `CACHE_TTL` | срок жизни сетки в кеше, с | `300` |
+| `PORT_CACHE` | внешний порт Redis | `22003` |
+| `PORT_CACHE_UI` | просмотр кеша в браузере (redis-commander) | `23003` |
+
+Счётчики кеша процесса (попадания, промахи, сбросы): `GET /healthz/cache`.
+
+Проверки (кеш, одновременная запись, совпадение сводки с прежним подсчётом) — `tests/test_cache.py`, запускаются вместе с остальными:
+```bash
+docker compose exec api pytest -v
+```
+
+Замер одного вызова (журнал SQL, число запросов, время, контрольная сумма ответа) и чтения расписания в трёх режимах:
+```bash
+python load/dz3_measure.py call --url /api/summary
+python load/dz3_measure.py explain --which before_appointments,after_totals
+SLOTS_CACHE=0 docker compose up -d api && python load/dz3_measure.py slots --mode nocache
+python load/dz3_measure.py slots --mode empty
+python load/dz3_measure.py slots --mode warm
+```
+
+Повторное испытание — те же сценарии и ступени, что в ДЗ 2 (перед ступенью база наполняется заново и кеш очищается):
+```bash
+python load/dz2_run.py --scenario mixed --rates 2,4,8,16,32,64,128,256 --tag dz3_after_mixed
+python load/dz2_run.py --scenario heavy --rates 1,2,4,8,16,32,64 --all --tag dz3_after_heavy
+```

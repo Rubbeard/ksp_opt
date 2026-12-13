@@ -45,6 +45,16 @@ class MockDB:
         return 100
 
     async def fetch(self, query, *args):
+        if "sp_full_name" in query:  # страница журнала одним запросом (ДЗ 3)
+            import datetime
+            return [{
+                "id": 1, "specialist_id": 1, "service_id": 1, "slot_id": 1,
+                "client_name": "Пациент Тест", "client_phone": "+79991112233",
+                "status": "active", "created_at": None, "cancelled_at": None,
+                "sp_full_name": "Тестов Врач", "sp_specialization": "Терапевт",
+                "srv_name": "Консультация", "srv_duration_minutes": 30, "srv_price": 1500.0,
+                "sl_start_time": datetime.datetime.now(), "sl_end_time": datetime.datetime.now(),
+            }]
         if "specialists" in query:
             return [{"id": 1, "full_name": "Тестов Врач", "specialization": "Терапевт"}]
         if "services" in query:

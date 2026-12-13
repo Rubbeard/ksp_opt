@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request, sta
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
+from . import cache as slots_cache
 from .auth import COOKIE_NAME, create_token, hash_pw, require_auth_api, require_auth_page
 from .config import settings
 from .db import get_db
@@ -75,6 +76,21 @@ async def root_redirect():
 
 # --- ЭКРАН 1: Список записей с фильтром и постраничным выводом ---
 
+def _journal_query(conditions, size: int, offset: int) -> str:
+    """Страница журнала вместе со специалистом, услугой и слотом — один запрос."""
+    where = (" WHERE " + " AND ".join(conditions)) if conditions else ""
+    return f"""
+        SELECT a.*, sp.full_name AS sp_full_name, sp.specialization AS sp_specialization,
+               srv.name AS srv_name, srv.duration_minutes AS srv_duration_minutes, srv.price AS srv_price,
+               sl.start_time AS sl_start_time, sl.end_time AS sl_end_time
+        FROM (SELECT * FROM appointments{where} ORDER BY id DESC LIMIT {int(size)} OFFSET {int(offset)}) a
+        LEFT JOIN specialists sp ON sp.id = a.specialist_id
+        LEFT JOIN services srv ON srv.id = a.service_id
+        LEFT JOIN slots sl ON sl.id = a.slot_id
+        ORDER BY a.id DESC
+    """
+
+
 @router.get("/appointments", response_class=HTMLResponse)
 async def appointments_page(
     request: Request,
@@ -107,27 +123,22 @@ async def appointments_page(
 
     total = await db.fetchval(count_query, *params)
 
-    query += f" ORDER BY id DESC LIMIT {size} OFFSET {offset}"
-    records = await db.fetch(query, *params)
-
-    # Прямолинейный подход: N+1 запросов за деталями специалистов и услуг для отображения в списке
+    # ДЗ 3: специалист, услуга и слот берутся тем же запросом (раньше — 3 запроса на каждую строку)
+    records = await db.fetch(_journal_query(conditions, size, offset), *params)
     items = []
     for r in records:
-        spec = await db.fetchrow("SELECT full_name, specialization FROM specialists WHERE id = $1", r["specialist_id"])
-        srv = await db.fetchrow("SELECT name, duration_minutes, price FROM services WHERE id = $1", r["service_id"])
-        slot = await db.fetchrow("SELECT start_time, end_time FROM slots WHERE id = $1", r["slot_id"])
         items.append({
             "id": r["id"],
             "client_name": r["client_name"],
             "client_phone": r["client_phone"],
             "status": r["status"],
             "created_at": r["created_at"],
-            "specialist_name": spec["full_name"] if spec else "—",
-            "specialist_spec": spec["specialization"] if spec else "—",
-            "service_name": srv["name"] if srv else "—",
-            "service_price": srv["price"] if srv else 0,
-            "slot_start": slot["start_time"] if slot else None,
-            "slot_end": slot["end_time"] if slot else None,
+            "specialist_name": r["sp_full_name"] if r["sp_full_name"] is not None else "—",
+            "specialist_spec": r["sp_specialization"] if r["sp_full_name"] is not None else "—",
+            "service_name": r["srv_name"] if r["srv_name"] is not None else "—",
+            "service_price": r["srv_price"] if r["srv_name"] is not None else 0,
+            "slot_start": r["sl_start_time"],
+            "slot_end": r["sl_end_time"],
         })
 
     specialists = await db.fetch("SELECT id, full_name FROM specialists ORDER BY full_name LIMIT 100")
@@ -175,26 +186,24 @@ async def api_appointments_list(
         count_query += clause
 
     total = await db.fetchval(count_query, *params)
-    query += f" ORDER BY id DESC LIMIT {size} OFFSET {offset}"
-    records = await db.fetch(query, *params)
+    records = await db.fetch(_journal_query(conditions, size, offset), *params)
 
     items = []
     for r in records:
-        spec = await db.fetchrow("SELECT full_name, specialization FROM specialists WHERE id = $1", r["specialist_id"])
-        srv = await db.fetchrow("SELECT name, duration_minutes, price FROM services WHERE id = $1", r["service_id"])
-        slot = await db.fetchrow("SELECT start_time, end_time FROM slots WHERE id = $1", r["slot_id"])
         items.append({
             "id": r["id"],
             "client_name": r["client_name"],
             "client_phone": r["client_phone"],
             "status": r["status"],
             "created_at": r["created_at"].isoformat() if r["created_at"] else None,
-            "specialist": dict(spec) if spec else None,
-            "service": dict(srv) if srv else None,
+            "specialist": {"full_name": r["sp_full_name"], "specialization": r["sp_specialization"]}
+                          if r["sp_full_name"] is not None else None,
+            "service": {"name": r["srv_name"], "duration_minutes": r["srv_duration_minutes"], "price": r["srv_price"]}
+                       if r["srv_name"] is not None else None,
             "slot": {
-                "start_time": slot["start_time"].isoformat() if slot and slot["start_time"] else None,
-                "end_time": slot["end_time"].isoformat() if slot and slot["end_time"] else None,
-            } if slot else None
+                "start_time": r["sl_start_time"].isoformat() if r["sl_start_time"] else None,
+                "end_time": r["sl_end_time"].isoformat() if r["sl_end_time"] else None,
+            } if r["sl_start_time"] is not None else None
         })
 
     return {
@@ -281,10 +290,13 @@ async def cancel_appointment_action(
             now, appointment_id
         )
         # 2. Возвращаем слот в свободные (is_available = True)
-        await db.execute(
-            "UPDATE slots SET is_available = TRUE WHERE id = $1",
+        start = await db.fetchval(
+            "UPDATE slots SET is_available = TRUE WHERE id = $1 RETURNING start_time",
             row["slot_id"]
         )
+        # 3. Сетка свободных слотов этой даты изменилась — сбрасываем её в кеше
+        if start:
+            await slots_cache.invalidate(start.date().isoformat())
 
     return RedirectResponse(url=f"/appointments/{appointment_id}", status_code=status.HTTP_303_SEE_OTHER)
 
@@ -307,10 +319,12 @@ async def api_cancel_appointment(
         "UPDATE appointments SET status = 'cancelled', cancelled_at = $1 WHERE id = $2",
         now, appointment_id
     )
-    await db.execute(
-        "UPDATE slots SET is_available = TRUE WHERE id = $1",
+    start = await db.fetchval(
+        "UPDATE slots SET is_available = TRUE WHERE id = $1 RETURNING start_time",
         row["slot_id"]
     )
+    if start:
+        await slots_cache.invalidate(start.date().isoformat())
     return {
         "status": "cancelled",
         "id": appointment_id,
@@ -342,56 +356,49 @@ async def api_summary(
 
 
 async def compute_summary(db) -> dict:
-    """Прямолинейный расчет сводки: выгружает данные в память Python для расчета.
+    """Сводка считается в PostgreSQL (ДЗ 3).
 
-    В полном соответствии с заданием ДЗ 1 (без агрегатных индексов и без оптимизации),
-    на рабочем объеме данных перебор сотен тысяч строк наглядно демонстрирует узкое место
-    в коде приложения.
+    Было (ДЗ 1–2): выгрузка всех 60 000 записей и 200 000 слотов в приложение и подсчёт
+    в циклах Python — 75 % процессора приложения уходило на создание объектов Record.
+    Стало: два агрегирующих запроса, в приложение приходит 1 строка итогов и 20 строк
+    по специалистам.
     """
-    # 1. Загружаем все записи для подсчёта статусов и отмен
-    all_appointments = await db.fetch("SELECT id, specialist_id, status FROM appointments")
-    total_appointments = len(all_appointments)
-    cancelled_count = 0
-    active_count = 0
-    completed_count = 0
-    spec_app_counts = {}
-
-    for app in all_appointments:
-        st = app["status"]
-        if st == "cancelled":
-            cancelled_count += 1
-        elif st == "active":
-            active_count += 1
-            sid = app["specialist_id"]
-            spec_app_counts[sid] = spec_app_counts.get(sid, 0) + 1
-        elif st == "completed":
-            completed_count += 1
-            sid = app["specialist_id"]
-            spec_app_counts[sid] = spec_app_counts.get(sid, 0) + 1
+    # 1. Итоги по записям и слотам — одна строка
+    t = await db.fetchrow("""
+        SELECT a.*, s.*
+        FROM (SELECT count(*)                                       AS total_appointments,
+                     count(*) FILTER (WHERE status = 'active')      AS active_count,
+                     count(*) FILTER (WHERE status = 'completed')   AS completed_count,
+                     count(*) FILTER (WHERE status = 'cancelled')   AS cancelled_count
+              FROM appointments) a
+        CROSS JOIN
+             (SELECT count(*)                                       AS total_slots,
+                     count(*) FILTER (WHERE NOT is_available)       AS busy_slots
+              FROM slots) s
+    """)
+    total_appointments = t["total_appointments"]
+    cancelled_count = t["cancelled_count"]
+    active_count = t["active_count"]
+    completed_count = t["completed_count"]
+    total_slots = t["total_slots"]
+    busy_slots = t["busy_slots"]
 
     cancellation_rate = round((cancelled_count / total_appointments * 100), 2) if total_appointments > 0 else 0.0
-
-    # 2. Загружаем специалистов и слоты для расчета загрузки
-    all_slots = await db.fetch("SELECT id, specialist_id, is_available FROM slots")
-    total_slots = len(all_slots)
-    busy_slots = 0
-    spec_slot_counts = {}
-
-    for slot in all_slots:
-        sid = slot["specialist_id"]
-        spec_slot_counts[sid] = spec_slot_counts.get(sid, 0) + 1
-        if not slot["is_available"]:
-            busy_slots += 1
-
     overall_utilization = round((busy_slots / total_slots * 100), 2) if total_slots > 0 else 0.0
 
-    # Считаем загрузку топ-10 специалистов
-    specialists = await db.fetch("SELECT id, full_name, specialization FROM specialists LIMIT 20")
+    # 2. Загрузка первых 20 специалистов: слоты и записи (active + completed) считаются в базе
+    specialists = await db.fetch("""
+        SELECT sp.id, sp.full_name, sp.specialization,
+               (SELECT count(*) FROM slots s WHERE s.specialist_id = sp.id) AS total_slots,
+               (SELECT count(*) FROM appointments a
+                 WHERE a.specialist_id = sp.id AND a.status IN ('active', 'completed')) AS apps
+        FROM (SELECT id, full_name, specialization FROM specialists LIMIT 20) sp
+    """)
     specialist_stats = []
     for sp in specialists:
         s_id = sp["id"]
-        total_s_slots = spec_slot_counts.get(s_id, 0)
-        apps = spec_app_counts.get(s_id, 0)
+        total_s_slots = sp["total_slots"]
+        apps = sp["apps"]
         util = round((apps / total_s_slots * 100), 1) if total_s_slots > 0 else 0.0
         specialist_stats.append({
             "id": s_id,
@@ -422,56 +429,67 @@ async def compute_summary(db) -> dict:
 async def booking_page(
     request: Request,
     service_id: Optional[int] = Query(None),
+    date: Optional[str] = Query(None),
+    specialist_id: Optional[int] = Query(None),
     user: str = Depends(require_auth_page),
     db=Depends(get_db)
 ):
     services = await db.fetch("SELECT * FROM services ORDER BY id")
+    specialists = await db.fetch("SELECT id, full_name FROM specialists ORDER BY full_name LIMIT 100")
     available_slots = []
     selected_service = None
 
     if service_id:
-        selected_service = await db.fetchrow("SELECT * FROM services WHERE id = $1", service_id)
-        if selected_service:
-            dur = selected_service["duration_minutes"]
-            # Запрос свободных слотов подходящей длительности
-            # Без индексов по времени и статусу — Seq Scan по всей таблице слотов
-            raw_slots = await db.fetch("""
-                SELECT s.id, s.specialist_id, s.start_time, s.end_time,
-                       EXTRACT(EPOCH FROM (s.end_time - s.start_time))/60 as duration_min,
-                       sp.full_name as specialist_name, sp.specialization
-                FROM slots s
-                JOIN specialists sp ON sp.id = s.specialist_id
-                WHERE s.is_available = TRUE
-                ORDER BY s.start_time ASC
-                LIMIT 50
-            """)
-            for slot in raw_slots:
-                if slot["duration_min"] >= dur:
-                    available_slots.append(slot)
+        grid = await available_slots_grid(db, service_id, date, specialist_id)
+        if grid:
+            selected_service = grid["service"]
+            for s in grid["available_slots"]:
+                available_slots.append({
+                    **s,
+                    "id": s["slot_id"],
+                    "start_time": datetime.datetime.fromisoformat(s["start_time"]),
+                    "end_time": datetime.datetime.fromisoformat(s["end_time"]),
+                })
 
     return templates.TemplateResponse(request, "book.html", {
         "services": services,
+        "specialists": specialists,
         "selected_service": selected_service,
+        "selected_date": date or "",
+        "selected_specialist": specialist_id or "",
         "available_slots": available_slots,
         "user": user
     })
 
 
-@router.get("/slots/available")
-@router.get("/api/slots/available")
-async def api_available_slots(
-    service_id: int = Query(...),
-    date: Optional[str] = Query(None),
-    user: str = Depends(require_auth_api),
-    db=Depends(get_db)
-):
+def _parse_day(date: Optional[str]):
+    """Дата поиска; неверная дата игнорируется, как отсутствующая (поведение ДЗ 2)."""
+    if not date:
+        return None
+    try:
+        return datetime.datetime.strptime(date, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+async def available_slots_grid(db, service_id: int, date: Optional[str], specialist_id: Optional[int]):
+    """Сетка свободных слотов услуги на дату (и, если задан, у одного специалиста).
+
+    ДЗ 3: сначала смотрим кеш Redis (app/cache.py); при промахе считаем сетку в базе,
+    как раньше, и кладём готовый ответ в кеш. None — услуга не найдена.
+    """
+    day = _parse_day(date)
+    cached, key = await slots_cache.get(day.isoformat() if day else "all", service_id, specialist_id)
+    if cached is not None:
+        return cached
+
     service = await db.fetchrow("SELECT * FROM services WHERE id = $1", service_id)
     if not service:
-        raise HTTPException(status_code=404, detail="Услуга не найдена")
+        return None
 
     duration = service["duration_minutes"]
 
-    # Прямолинейный отбор: Seq Scan по слотам
+    # Отбор свободных слотов (тот же запрос, что в ДЗ 1–2)
     query = """
         SELECT s.id, s.specialist_id, s.start_time, s.end_time,
                EXTRACT(EPOCH FROM (s.end_time - s.start_time))/60 as duration_min,
@@ -481,13 +499,12 @@ async def api_available_slots(
         WHERE s.is_available = TRUE
     """
     params = []
-    if date:
-        try:
-            from datetime import datetime as dt_cls
-            params.append(dt_cls.strptime(date, "%Y-%m-%d").date())
-            query += f" AND DATE(s.start_time) = ${len(params)}"
-        except Exception:
-            pass
+    if day:
+        params.append(day)
+        query += f" AND DATE(s.start_time) = ${len(params)}"
+    if specialist_id:
+        params.append(specialist_id)
+        query += f" AND s.specialist_id = ${len(params)}"
 
     query += " ORDER BY s.start_time ASC LIMIT 100"
     records = await db.fetch(query, *params)
@@ -506,7 +523,7 @@ async def api_available_slots(
                 "duration_min": int(r["duration_min"])
             })
 
-    return {
+    grid = {
         "service": {
             "id": service["id"],
             "name": service["name"],
@@ -515,6 +532,23 @@ async def api_available_slots(
         },
         "available_slots": suitable
     }
+    await slots_cache.put(key, grid)
+    return grid
+
+
+@router.get("/slots/available")
+@router.get("/api/slots/available")
+async def api_available_slots(
+    service_id: int = Query(...),
+    date: Optional[str] = Query(None),
+    specialist_id: Optional[int] = Query(None),
+    user: str = Depends(require_auth_api),
+    db=Depends(get_db)
+):
+    grid = await available_slots_grid(db, service_id, date, specialist_id)
+    if grid is None:
+        raise HTTPException(status_code=404, detail="Услуга не найдена")
+    return grid
 
 
 @router.post("/appointments")
@@ -593,4 +627,7 @@ async def book_slot_internal(db, service_id: int, slot_id: int, client_name: str
         # 6. Занимаем слот
         await db.execute("UPDATE slots SET is_available = FALSE WHERE id = $1", slot_id)
 
+    # 7. Транзакция зафиксирована: сетка свободных слотов этой даты в кеше устарела.
+    #    Сброс после фиксации, иначе параллельное чтение успеет закешировать старую сетку.
+    await slots_cache.invalidate(slot["start_time"].date().isoformat())
     return app_id

@@ -23,6 +23,27 @@ services:
       timeout: 3s
       retries: 5
 
+  # ДЗ 3: кеш сетки свободных слотов
+  cache:
+    image: redis:7-alpine
+    container_name: konstantin_simonov_cache
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no --maxmemory 128mb --maxmemory-policy allkeys-lru
+    ports:
+      - "${PORT_CACHE:-22003}:6379"
+
+  # просмотр кеша в браузере: http://localhost:${PORT_CACHE_UI:-23003}
+  cache-ui:
+    image: rediscommander/redis-commander:latest
+    container_name: konstantin_simonov_cache_ui
+    restart: unless-stopped
+    environment:
+      REDIS_HOSTS: konstantin_simonov:cache:6379
+    ports:
+      - "${PORT_CACHE_UI:-23003}:8081"
+    depends_on:
+      - cache
+
   api:
     build:
       context: .
@@ -32,6 +53,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      cache:
+        condition: service_started
     environment:
       APP_PORT: 8000
       DB_HOST: db
@@ -45,6 +68,10 @@ services:
       AUTH_USER: ${AUTH_USER:-konstantin_simonov}
       AUTH_PASS: ${AUTH_PASS:-secret123}
       DB_POOL_MAX: ${DB_POOL_MAX:-20}
+      # ДЗ 3: кеш сетки слотов (SLOTS_CACHE=0 — без кеша, для замера исходного режима)
+      REDIS_URL: redis://cache:6379/0
+      SLOTS_CACHE: ${SLOTS_CACHE:-1}
+      CACHE_TTL: ${CACHE_TTL:-300}
     # число рабочих процессов — параметр UVICORN_WORKERS (по умолчанию 1) для опыта с настройкой
     command: sh -c "exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${UVICORN_WORKERS:-1}"
     ports:

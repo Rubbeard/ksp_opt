@@ -25,6 +25,7 @@ from pathlib import Path
 
 APP = "konstantin_simonov_app"
 DB = "konstantin_simonov_db"
+CACHE = "konstantin_simonov_cache"  # ДЗ 3
 NET = f"container:{APP}"  # k6 в сетевом пространстве контейнера приложения
 K6_IMAGE = "grafana/k6:0.55.0"
 PSQL = ["docker", "exec", DB, "psql", "-U", "konstantin_simonov", "-d", "konstantin_simonov", "-At", "-F", "|"]
@@ -45,6 +46,13 @@ def cg(container):
     return int(out[1]), int(out[2])  # usage_usec, bytes
 
 
+def vm_cpu():
+    """Занятое время всех процессоров виртуальной машины Docker (из /proc/stat, он общий для контейнеров), с."""
+    f = sh(["docker", "exec", DB, "head", "-1", "/proc/stat"]).stdout.split()[1:]
+    v = [int(x) for x in f]
+    return (sum(v) - v[3] - v[4]) / 100.0  # всё, кроме idle и iowait; USER_HZ = 100
+
+
 class Monitor(threading.Thread):
     def __init__(self, path):
         super().__init__(daemon=True)
@@ -55,12 +63,16 @@ class Monitor(threading.Thread):
         prev = None
         with open(self.path, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["t", "label", "app_cpu", "db_cpu", "app_mem_mb", "db_mem_mb", "conn_all", "conn_active"])
+            w.writerow(["t", "label", "app_cpu", "db_cpu", "app_mem_mb", "db_mem_mb", "conn_all", "conn_active",
+                        "cache_cpu", "vm_cpu"])
+            has_cache = cache_running()
             while not self.stop_ev.is_set():
                 t0 = time.time()
                 try:
                     a_u, a_m = cg(APP)
                     d_u, d_m = cg(DB)
+                    c_u = cg(CACHE)[0] if has_cache else 0
+                    v_s = vm_cpu()
                     conn = psql("SELECT count(*), count(*) FILTER (WHERE state='active') FROM pg_stat_activity "
                                 "WHERE datname=current_database() AND backend_type='client backend' "
                                 "AND pid<>pg_backend_pid()").split("|")
@@ -69,11 +81,12 @@ class Monitor(threading.Thread):
                         dtw = now - prev[0]
                         row = [round(now, 2), self.label,
                                round((a_u - prev[1]) / 1e6 / dtw * 100, 1), round((d_u - prev[2]) / 1e6 / dtw * 100, 1),
-                               round(a_m / 2**20, 1), round(d_m / 2**20, 1), int(conn[0]), int(conn[1])]
+                               round(a_m / 2**20, 1), round(d_m / 2**20, 1), int(conn[0]), int(conn[1]),
+                               round((c_u - prev[3]) / 1e6 / dtw * 100, 1), round((v_s - prev[4]) / dtw * 100, 1)]
                         w.writerow(row); f.flush()
                         self.last = row
                         self.rows.append(row)
-                    prev = (now, a_u, d_u)
+                    prev = (now, a_u, d_u, c_u, v_s)
                 except Exception as e:  # пропуск снимка не должен останавливать испытание
                     print("monitor:", e)
                 time.sleep(max(0.0, 1.0 - (time.time() - t0)))
@@ -91,11 +104,33 @@ def ensure_pyspy():
         sh(["docker", "exec", APP, "pip", "install", "py-spy"])
 
 
+def cache_running():
+    return sh(["docker", "inspect", "-f", "{{.State.Running}}", CACHE]).stdout.strip() == "true"
+
+
 def reseed():
     r = sh(["docker", "exec", APP, "python", "db/seed.py", "work"], timeout=900)
     if r.returncode != 0:
         raise RuntimeError(r.stderr)
     psql("VACUUM ANALYZE")
+    # ДЗ 3: состояние кеша восстанавливается вместе с данными — пустой кеш перед ступенью
+    if cache_running():
+        sh(["docker", "exec", CACHE, "redis-cli", "FLUSHALL"])
+        sh(["docker", "exec", CACHE, "redis-cli", "CONFIG", "RESETSTAT"])
+
+
+def cache_stats():
+    """Счётчики кеша сетки слотов в процессе приложения (GET /healthz/cache); None — нет кеша."""
+    r = sh(["docker", "exec", APP, "curl", "-s", "http://localhost:8000/healthz/cache"])
+    try:
+        st = json.loads(r.stdout)
+    except ValueError:
+        return None
+    if "hits" not in st:  # версия без кеша (ДЗ 2): маршрута нет
+        return None
+    if cache_running():
+        st["keys"] = int(sh(["docker", "exec", CACHE, "redis-cli", "DBSIZE"]).stdout.strip() or 0)
+    return st
 
 
 def wait_idle(mon, app_limit=5.0, db_limit=15.0, need=3, timeout=180):
@@ -144,6 +179,7 @@ def main():
         mon.label = "idle"
         idle = wait_idle(mon)
         psql("SELECT pg_stat_statements_reset()")
+        c0 = cache_stats()
         since = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         mon.label = f"{a.scenario}_{rate}"
         t_start = time.time()
@@ -170,6 +206,10 @@ def main():
                    "regexp_replace(left(query,110), '\\s+', ' ', 'g') FROM pg_stat_statements "
                    "WHERE query NOT ILIKE '%pg_stat%' ORDER BY total_exec_time DESC LIMIT 8")
         res["pg_top"] = [ln.split("|", 3) for ln in top.splitlines() if ln]
+        c1 = cache_stats()
+        if c0 and c1:
+            res["cache"] = {k: c1[k] - c0.get(k, 0) for k in ("hits", "misses", "invalidations", "errors")}
+            res["cache"].update(enabled=c1.get("enabled"), keys_end=c1.get("keys"))
         res["double_booked_slots"] = int(psql(
             "SELECT count(*) FROM (SELECT slot_id FROM appointments WHERE status='active' "
             "GROUP BY slot_id HAVING count(*)>1) x") or 0)
@@ -183,7 +223,7 @@ def main():
         if seg:
             res["res"] = {k: (round(sum(r_[i] for r_ in seg) / len(seg), 1), max(r_[i] for r_ in seg))
                           for k, i in (("app_cpu", 2), ("db_cpu", 3), ("app_mem_mb", 4), ("db_mem_mb", 5),
-                                       ("conn_all", 6), ("conn_active", 7))}
+                                       ("conn_all", 6), ("conn_active", 7), ("cache_cpu", 8), ("vm_cpu", 9))}
         (out_dir / f"step_{rate}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
         steps.append(res)
         print(f"[{rate}] факт {res['actual_rps']:.2f}/с  med {res['med']:.1f}  p95 {res['p95']:.1f}  "

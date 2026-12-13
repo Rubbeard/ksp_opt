@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 
+from . import cache as slots_cache
 from .config import settings
 from .db import close_db_pool, init_db_pool
 from .routes import router
@@ -52,6 +53,12 @@ async def healthz():
         "student": "Симонов К. В.",
         "group": "БИСТ-24-ПО-1"
     }
+
+
+@app.get("/healthz/cache")
+async def healthz_cache():
+    """ДЗ 3: счётчики кеша сетки слотов в этом процессе (попадания, промахи, сбросы)."""
+    return slots_cache.stats
 
 
 app.include_router(router)
