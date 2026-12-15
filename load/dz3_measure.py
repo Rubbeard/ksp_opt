@@ -105,7 +105,7 @@ EXPLAINS = {
     "slots_grid": """SELECT s.id, s.specialist_id, s.start_time, s.end_time,
         EXTRACT(EPOCH FROM (s.end_time - s.start_time))/60 as duration_min, sp.full_name as specialist_name,
         sp.specialization FROM slots s JOIN specialists sp ON sp.id = s.specialist_id
-        WHERE s.is_available = TRUE AND DATE(s.start_time) = '2026-10-15' ORDER BY s.start_time ASC LIMIT 100""",
+        WHERE s.is_available = TRUE AND DATE(s.start_time) = '2026-10-15' ORDER BY s.start_time ASC, s.id ASC LIMIT 100""",
 }
 
 

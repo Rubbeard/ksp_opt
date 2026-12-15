@@ -506,7 +506,9 @@ async def available_slots_grid(db, service_id: int, date: Optional[str], special
         params.append(specialist_id)
         query += f" AND s.specialist_id = ${len(params)}"
 
-    query += " ORDER BY s.start_time ASC LIMIT 100"
+    # s.id — второй ключ сортировки: у многих слотов одинаковое время начала, и без него граница
+    # LIMIT 100 попадала внутрь группы равных — набор слотов менялся от вызова к вызову (замечание к ДЗ 3)
+    query += " ORDER BY s.start_time ASC, s.id ASC LIMIT 100"
     records = await db.fetch(query, *params)
 
     # Фильтрация по длительности в Python
