@@ -4,10 +4,10 @@
  "repeats": 20,
  "code": 200,
  "bytes": 2222,
- "med_ms": 5.5,
- "p95_ms": 6.3,
- "min_ms": 4.9,
- "max_ms": 7.0,
+ "med_ms": 2.2,
+ "p95_ms": 2.7,
+ "min_ms": 2.0,
+ "max_ms": 2.7,
  "sql_per_call": [
   2
  ],

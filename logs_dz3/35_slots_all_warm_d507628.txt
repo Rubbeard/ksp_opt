@@ -1,0 +1,25 @@
+﻿{
+ "mode": "warm",
+ "url": "/slots/available?service_id=2&date=2026-10-15",
+ "repeats": 20,
+ "code": 200,
+ "bytes": 23388,
+ "med_ms": 8.1,
+ "p95_ms": 9.3,
+ "min_ms": 6.8,
+ "max_ms": 10.9,
+ "sql_per_call": [
+  0
+ ],
+ "distinct_bodies": 1,
+ "sha256": [
+  "9efa8af5ca123ef1263b6dc672cb9538c9cb7704dd065ef4119c4719ffe55996"
+ ],
+ "cache_counters": {
+  "enabled": true,
+  "hits": 21,
+  "misses": 21,
+  "invalidations": 0,
+  "errors": 0
+ }
+}

@@ -1,0 +1,25 @@
+﻿{
+ "mode": "nocache",
+ "url": "/slots/available?service_id=2&date=2026-10-15&specialist_id=47",
+ "repeats": 20,
+ "code": 200,
+ "bytes": 2222,
+ "med_ms": 5.5,
+ "p95_ms": 6.3,
+ "min_ms": 4.9,
+ "max_ms": 7.0,
+ "sql_per_call": [
+  2
+ ],
+ "distinct_bodies": 1,
+ "sha256": [
+  "d00d38446915ae5155e828d36af357021969297aa5f6c41851f151da65f83511"
+ ],
+ "cache_counters": {
+  "enabled": false,
+  "hits": 0,
+  "misses": 0,
+  "invalidations": 0,
+  "errors": 0
+ }
+}
